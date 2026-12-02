@@ -19,9 +19,9 @@ export function TechMarqueeSection() {
           {techStack.map((tech) => (
             <div
               key={tech.name}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
+              className="flex shrink-0 items-center gap-2.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
             >
-              <span className="flex size-7 items-center justify-center rounded-full bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
+              <span className="flex size-7 items-center justify-center rounded-none bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
                 {tech.shortCode}
               </span>
               <span>{tech.name}</span>
@@ -35,9 +35,9 @@ export function TechMarqueeSection() {
             <div
               key={`${tech.name}-dup`}
               aria-hidden="true"
-              className="marquee-duplicate flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
+              className="marquee-duplicate flex shrink-0 items-center gap-2.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
             >
-              <span className="flex size-7 items-center justify-center rounded-full bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
+              <span className="flex size-7 items-center justify-center rounded-none bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
                 {tech.shortCode}
               </span>
               <span>{tech.name}</span>

@@ -22,9 +22,9 @@
   --color-card-indigo: var(--card-indigo);
   --color-card-blue: var(--card-blue);
   --color-border-dark: var(--border-dark);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-ubuntu);
+  --font-heading: var(--font-ubuntu);
+  --font-mono: var(--font-ubuntu-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -85,7 +85,7 @@
   --card-indigo: #e0e7ff;
   --card-blue: #dbeafe;
   --shadow-solid: #0b1220;
-  --radius: 0.75rem;
+  --radius: 0px;
 }
 
 .dark {
@@ -139,7 +139,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-heading), var(--font-sans), sans-serif;
+    font-family: var(--font-heading), sans-serif;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

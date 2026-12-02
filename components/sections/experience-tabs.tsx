@@ -37,7 +37,7 @@ export function ExperienceTabs({
           {experiences.map((item) => (
             <Card
               key={item.id}
-              className="rounded-3xl border border-border bg-background p-6 sm:p-8"
+              className="rounded-none border border-border bg-background p-6 sm:p-8"
             >
               <CardHeader className="gap-3 sm:flex sm:flex-row sm:items-start sm:justify-between">
                 <div>
@@ -83,7 +83,7 @@ export function ExperienceTabs({
           {education.map((edu) => (
             <Card
               key={edu.id}
-              className="rounded-3xl border border-border bg-background p-6 sm:p-8"
+              className="rounded-none border border-border bg-background p-6 sm:p-8"
             >
               <CardHeader className="gap-3">
                 <Badge variant="secondary" className="w-fit font-mono">

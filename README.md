@@ -1,6 +1,6 @@
-# Developer Portfolio — Next.js 16 + Tailwind CSS + shadcn/ui + Motion
+# Ashutosh Chauhan — Developer Portfolio
 
-A modular, accessible, cold-palette developer portfolio built with **Next.js 16 (App Router, TypeScript)**, **Tailwind CSS v4**, **shadcn/ui (`@base-ui/react`)**, **Motion (`motion/react`)**, **Lenis**, and **React Hook Form + Zod**.
+A modular, accessible, cold-palette developer portfolio built for **Ashutosh Chauhan** (Software Engineer · Distributed Systems, Cloud-Native Backend & AI Applications) using **Next.js 16 (App Router, TypeScript)**, **Tailwind CSS v4**, **shadcn/ui (`@base-ui/react`)**, **Motion (`motion/react`)**, **Lenis**, and **React Hook Form + Zod**.
 
 ## Features & Architecture
 

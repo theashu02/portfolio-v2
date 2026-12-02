@@ -34,7 +34,7 @@ export function ThemeToggle() {
               isDark ? "Switch to light mode" : "Switch to dark mode"
             }
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="rounded-full"
+            className="rounded-none"
           />
         }
       >

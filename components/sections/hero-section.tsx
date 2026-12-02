@@ -27,7 +27,7 @@ export function HeroSection() {
               className="mb-6 gap-2 border-border bg-surface-alt px-4 py-1.5 text-xs font-semibold text-foreground dark:bg-card-blue"
             >
               <span
-                className="size-2 rounded-full bg-secondary-accent"
+                className="size-2 rounded-none bg-secondary-accent"
                 aria-hidden="true"
               />
               {hero.eyebrow}
@@ -75,25 +75,25 @@ export function HeroSection() {
         </div>
 
         <FloatingMockup className="mx-auto mt-14 max-w-5xl sm:mt-18 lg:mt-20">
-          <div className="overflow-hidden rounded-[28px] border-2 border-surface-dark bg-surface-dark p-3 text-foreground-on-dark sm:rounded-[32px] sm:p-4 dark:border-border-dark">
+          <div className="overflow-hidden rounded-none border-2 border-surface-dark bg-surface-dark p-3 text-foreground-on-dark sm:p-4 dark:border-border-dark">
             <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-3 sm:px-3 sm:pb-4">
               <div className="flex items-center gap-2">
-                <span className="size-3 rounded-full bg-[#334155]" aria-hidden="true" />
-                <span className="size-3 rounded-full bg-primary" aria-hidden="true" />
-                <span className="size-3 rounded-full bg-secondary-accent" aria-hidden="true" />
-                <span className="ml-2 hidden items-center gap-1.5 rounded-full bg-surface-dark-alt px-3 py-1 font-mono text-xs text-muted-on-dark sm:inline-flex">
+                <span className="size-3 rounded-none bg-[#334155]" aria-hidden="true" />
+                <span className="size-3 rounded-none bg-primary" aria-hidden="true" />
+                <span className="size-3 rounded-none bg-secondary-accent" aria-hidden="true" />
+                <span className="ml-2 hidden items-center gap-1.5 rounded-none bg-surface-dark-alt px-3 py-1 font-mono text-xs text-muted-on-dark sm:inline-flex">
                   <Terminal className="size-3.5 text-secondary-accent" aria-hidden="true" />
                   {hero.mockup.windowTitle}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-border-dark bg-surface-dark-alt px-3 py-1 text-xs font-medium text-foreground-on-dark">
-                <span className="size-2 rounded-full bg-secondary-accent" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-none border border-border-dark bg-surface-dark-alt px-3 py-1 text-xs font-medium text-foreground-on-dark">
+                <span className="size-2 rounded-none bg-secondary-accent" aria-hidden="true" />
                 {hero.mockup.statusLabel}
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border-dark bg-surface-dark-alt">
+            <div className="overflow-hidden rounded-none border border-border-dark bg-surface-dark-alt">
               <Image
                 src={hero.mockup.image}
                 alt={hero.mockup.imageAlt}
@@ -109,7 +109,7 @@ export function HeroSection() {
               {hero.mockup.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="flex items-center justify-between rounded-2xl border border-border-dark bg-surface-dark-alt px-4 py-3"
+                  className="flex items-center justify-between rounded-none border border-border-dark bg-surface-dark-alt px-4 py-3"
                 >
                   <span className="text-xs font-medium text-muted-on-dark">
                     {metric.label}

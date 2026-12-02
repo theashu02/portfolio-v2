@@ -14,9 +14,9 @@ export function Footer() {
           <div className="lg:col-span-4">
             <a
               href="#top"
-              className="inline-flex items-center gap-3 rounded-full py-1 pr-2"
+              className="inline-flex items-center gap-3 rounded-none py-1 pr-2"
             >
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary font-heading text-sm font-bold text-primary-foreground">
+              <span className="flex size-10 items-center justify-center rounded-none bg-primary font-heading text-sm font-bold text-primary-foreground">
                 {site.monogram}
               </span>
               <span className="font-heading text-lg font-bold tracking-tight">
@@ -28,8 +28,8 @@ export function Footer() {
               {footer.tagline}
             </p>
 
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-border-dark bg-surface-dark px-3.5 py-1.5 text-xs font-medium text-muted-on-dark">
-              <span className="size-2 rounded-full bg-secondary-accent" aria-hidden="true" />
+            <p className="mt-4 inline-flex items-center gap-2 rounded-none border border-border-dark bg-surface-dark px-3.5 py-1.5 text-xs font-medium text-muted-on-dark">
+              <span className="size-2 rounded-none bg-secondary-accent" aria-hidden="true" />
               {site.availability}
             </p>
           </div>

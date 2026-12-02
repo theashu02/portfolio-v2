@@ -32,7 +32,7 @@ export function SectionHeader({
     >
       <span
         className={cn(
-          "inline-flex w-fit items-center rounded-full border px-3.5 py-1 text-xs font-semibold tracking-tight",
+          "inline-flex w-fit items-center rounded-none border px-3.5 py-1 text-xs font-semibold tracking-tight",
           isDark
             ? "border-border-dark bg-surface-dark-alt text-secondary-accent"
             : "border-border bg-surface-alt text-primary dark:bg-card-blue"

@@ -34,12 +34,12 @@ export function SkillsSection() {
             <StaggerItem key={card.id} className="h-full">
               <article
                 className={cn(
-                  "card-lift flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6",
+                  "card-lift flex h-full flex-col justify-between overflow-hidden rounded-none border p-6",
                   getToneSurfaceClass(card.tone)
                 )}
               >
                 <div>
-                  <div className="overflow-hidden rounded-2xl border border-border bg-background">
+                  <div className="overflow-hidden rounded-none border border-border bg-background">
                     <Image
                       src={card.image}
                       alt={card.imageAlt}

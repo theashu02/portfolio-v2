@@ -1,4 +1,4 @@
-import { Clock, MapPin } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { Reveal } from "@/components/animations/motion-primitives";
 import { SectionHeader } from "./section-header";
@@ -28,6 +28,15 @@ export function ContactSection() {
 
             <div className="mt-10 space-y-3 border-t border-border-dark pt-8 text-sm text-muted-on-dark">
               <div className="flex items-center gap-3">
+                <Phone className="size-4 text-secondary-accent" aria-hidden="true" />
+                <a
+                  href={contactSection.phoneHref}
+                  className="transition-colors hover:text-secondary-accent"
+                >
+                  {contactSection.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
                 <Clock className="size-4 text-secondary-accent" aria-hidden="true" />
                 <span>{contactSection.responseWindow}</span>
               </div>
@@ -39,7 +48,7 @@ export function ContactSection() {
           </Reveal>
 
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="rounded-[32px] border border-border-dark bg-surface-dark-alt p-6 sm:p-10">
+            <div className="rounded-none border border-border-dark bg-surface-dark-alt p-6 sm:p-10">
               <h3 className="mb-6 font-heading text-xl font-bold text-foreground-on-dark sm:text-2xl">
                 Send a project brief or role details
               </h3>

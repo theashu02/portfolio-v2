@@ -39,9 +39,13 @@ export function AboutSection() {
             <StaggerContainer className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {aboutSection.stats.map((stat) => (
                 <StaggerItem key={stat.id}>
-                  <div className="rounded-3xl border border-border-dark bg-surface-dark-alt p-6">
+                  <div className="rounded-none border border-border-dark bg-surface-dark-alt p-6">
                     <div className="font-heading text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none font-bold tracking-tight text-secondary-accent">
-                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                      <AnimatedCounter
+                        value={stat.value}
+                        prefix={stat.prefix}
+                        suffix={stat.suffix}
+                      />
                     </div>
                     <h3 className="mt-3 font-heading text-base font-bold text-foreground-on-dark">
                       {stat.label}
@@ -57,8 +61,8 @@ export function AboutSection() {
 
           <div className="lg:col-span-5">
             <ParallaxFloat>
-              <figure className="overflow-hidden rounded-[32px] border border-border-dark bg-surface-dark-alt p-3 sm:p-4">
-                <div className="overflow-hidden rounded-[24px]">
+              <figure className="overflow-hidden rounded-none border border-border-dark bg-surface-dark-alt p-3 sm:p-4">
+                <div className="overflow-hidden rounded-none">
                   <Image
                     src={aboutSection.image}
                     alt={aboutSection.imageAlt}

@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
               style={{
                 width: "56px",
                 height: "56px",
-                borderRadius: "16px",
+                borderRadius: "0px",
                 backgroundColor: "#2563EB",
                 color: "#FFFFFF",
                 display: "flex",
@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
               gap: "10px",
               backgroundColor: "#111827",
               border: "1px solid #1E293B",
-              borderRadius: "9999px",
+              borderRadius: "0px",
               padding: "10px 22px",
               fontSize: "20px",
               color: "#06B6D4",
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "68px",
+              fontSize: "64px",
               lineHeight: 1.04,
               fontWeight: 800,
               letterSpacing: "-0.03em",
@@ -81,17 +81,17 @@ export default function OpenGraphImage() {
               maxWidth: "960px",
             }}
           >
-            Software built for scale, speed, and reliability.
+            Distributed systems, cloud backends, and AI applications.
           </div>
           <div
             style={{
               fontSize: "26px",
               lineHeight: 1.4,
               color: "#94A3B8",
-              maxWidth: "900px",
+              maxWidth: "940px",
             }}
           >
-            Distributed Systems · Full-Stack TypeScript · Cloud Infrastructure
+            American Express · ex-GTMVantage · TypeScript, Python, Golang, GCP &amp; AWS
           </div>
         </div>
 

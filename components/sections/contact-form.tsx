@@ -65,9 +65,9 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-start gap-4 rounded-2xl border border-border-dark bg-surface-dark p-6 sm:p-8"
+        className="flex flex-col items-start gap-4 rounded-none border border-border-dark bg-surface-dark p-6 sm:p-8"
       >
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-secondary-accent text-secondary-accent-foreground">
+        <span className="flex size-12 items-center justify-center rounded-none bg-secondary-accent text-secondary-accent-foreground">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
         <h3 className="font-heading text-2xl font-bold text-foreground-on-dark">
@@ -105,7 +105,7 @@ export function ContactForm() {
                 <FormLabel className="text-foreground-on-dark">Name</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Jordan Taylor"
+                    placeholder="Saurabh Verma"
                     autoComplete="name"
                     className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
                     {...field}
@@ -125,7 +125,7 @@ export function ContactForm() {
                 <FormControl>
                   <Input
                     type="email"
-                    placeholder="jordan@company.com"
+                    placeholder="saurabh@company.com"
                     autoComplete="email"
                     className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
                     {...field}

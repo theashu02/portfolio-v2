@@ -1,6 +1,10 @@
 export type ColdCardTone = "sky" | "teal" | "indigo" | "blue";
 
-export type ProjectCategory = "All" | "Full-Stack" | "Systems" | "Open Source";
+export type ProjectCategory =
+  | "All"
+  | "Distributed Systems"
+  | "AI & RAG"
+  | "Frontend & Enterprise";
 
 export interface NavItem {
   label: string;
@@ -40,6 +44,7 @@ export interface HighlightCardItem {
 export interface StatCounterItem {
   id: string;
   value: number;
+  prefix?: string;
   suffix: string;
   label: string;
   detail: string;
@@ -48,14 +53,15 @@ export interface StatCounterItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  organization: string;
   category: Exclude<ProjectCategory, "All">;
   description: string;
   impactMetric: string;
   image: string;
   imageAlt: string;
   techBadges: string[];
+  detailsHref: string;
   githubUrl: string;
-  liveUrl: string;
   tone: ColdCardTone;
 }
 
@@ -101,8 +107,11 @@ export interface PortfolioData {
     keywords: string[];
     canonicalUrl: string;
     email: string;
+    phone: string;
+    phoneHref: string;
     location: string;
     availability: string;
+    githubHandle: string;
     sameAs: string[];
   };
   navigation: {
@@ -118,7 +127,6 @@ export interface PortfolioData {
     mockup: {
       windowTitle: string;
       statusLabel: string;
-      projectLabel: string;
       image: string;
       imageAlt: string;
       metrics: { label: string; value: string }[];
@@ -166,6 +174,8 @@ export interface PortfolioData {
     heading: string;
     subline: string;
     email: string;
+    phone: string;
+    phoneHref: string;
     responseWindow: string;
     locationNote: string;
   };
@@ -177,41 +187,49 @@ export interface PortfolioData {
 }
 
 /**
- * Central portfolio content configuration.
- * Replace any placeholder values here to customize the entire site.
+ * Portfolio data populated from Ashutosh Chauhan's resume.
+ * Update canonicalUrl when deploying to your custom domain.
  */
 export const portfolioData: PortfolioData = {
   site: {
-    name: "Alex Rivera",
-    monogram: "AR",
-    role: "Senior Software Engineer",
-    shortTitle: "Alex Rivera — Senior Software Engineer",
+    name: "Ashutosh Chauhan",
+    monogram: "AC",
+    role: "Software Engineer · Distributed Systems, Cloud-Native Backend & AI",
+    shortTitle: "Ashutosh Chauhan — Software Engineer",
     description:
-      "Senior Software Engineer building resilient distributed systems, high-throughput web platforms, and accessible developer tools with TypeScript, Next.js, Go, and Cloud infrastructure.",
+      "Software Engineer at American Express (ex-GTMVantage) building distributed systems, cloud-native backends, micro-frontends, and serverless RAG/AI applications with Python, TypeScript, Go, GCP, and AWS.",
     keywords: [
-      "Alex Rivera",
+      "Ashutosh Chauhan",
       "Software Engineer",
-      "Senior Full-Stack Engineer",
-      "Systems Architecture",
+      "American Express",
+      "GTMVantage",
+      "Distributed Systems",
+      "Cloud-Native Backend",
+      "AI Applications",
       "Next.js",
       "TypeScript",
-      "Distributed Systems",
-      "Cloud Engineering",
+      "Python",
+      "Golang",
+      "GCP",
+      "AWS",
+      "RAG Pipeline",
     ],
-    canonicalUrl: "https://alexrivera.dev",
-    email: "hello@alexrivera.dev",
-    location: "San Francisco, CA (Remote-friendly)",
-    availability: "Open to Staff / Senior Software Engineering roles & select advisory",
+    canonicalUrl: "https://ashutoshchauhan.dev",
+    email: "theashuchauhan02@gmail.com",
+    phone: "+91-9555986066",
+    phoneHref: "tel:+919555986066",
+    location: "Gurugram, India",
+    availability: "Software Engineer Trainee @ American Express · Gurugram",
+    githubHandle: "theashu02",
     sameAs: [
-      "https://github.com/alexrivera-dev",
-      "https://linkedin.com/in/alexrivera-dev",
-      "https://x.com/alexrivera_dev",
+      "https://github.com/theashu02",
+      "https://linkedin.com/in/theashuchauhan",
     ],
   },
   navigation: {
     links: [
       { label: "Capabilities", href: "#skills" },
-      { label: "Highlights", href: "#highlights" },
+      { label: "Achievements", href: "#highlights" },
       { label: "About", href: "#about" },
       { label: "Projects", href: "#projects" },
       { label: "Experience", href: "#experience" },
@@ -219,399 +237,448 @@ export const portfolioData: PortfolioData = {
     cta: { label: "Hire Me", href: "#contact" },
   },
   hero: {
-    eyebrow: "Senior Software Engineer · Systems & Product",
-    headlineLines: ["Alex Rivera.", "Software that", "scales cleanly."],
+    eyebrow: "Software Engineer · Gurugram, India",
+    headlineLines: ["Ashutosh Chauhan.", "Cloud-native systems", "built to scale."],
     subline:
-      "I architect low-latency backends, resilient web applications, and crisp developer tooling built for real-world scale.",
-    primaryCta: { label: "Explore Projects", href: "#projects" },
-    secondaryCta: { label: "Get in Touch", href: "#contact" },
+      "I engineer distributed backends, enterprise micro-frontends, and production RAG pipelines across TypeScript, Python, Golang, GCP, and AWS.",
+    primaryCta: { label: "Explore Work", href: "#projects" },
+    secondaryCta: { label: "Contact Me", href: "#contact" },
     mockup: {
-      windowTitle: "pulse-telemetry.alexrivera.dev",
-      statusLabel: "99.98% uptime · 18ms p95",
-      projectLabel: "Featured Workbench — Pulse Observability",
+      windowTitle: "telemetry · gcp-rag-pipeline · one-amex",
+      statusLabel: "30% faster APIs · 0.8–1.2s hybrid search",
       image: "/images/hero-workbench.png",
       imageAlt:
-        "Pulse distributed observability workbench showing live latency metrics, service topology, and deployment stream",
+        "Distributed observability and RAG pipeline telemetry dashboard displaying latency reductions, hybrid search throughput, and deployment health",
       metrics: [
-        { label: "Throughput", value: "42k req/s" },
-        { label: "P95 Latency", value: "18.4 ms" },
-        { label: "Deploy Cadence", value: "14 / day" },
+        { label: "AWS API Latency", value: "-30% Faster" },
+        { label: "Bun Hybrid Search", value: "0.8–1.2 sec" },
+        { label: "GCP Ingestion Limit", value: "5 GB / file" },
       ],
     },
   },
   techStack: [
     { name: "TypeScript", category: "Language", shortCode: "TS" },
-    { name: "Next.js", category: "Framework", shortCode: "NX" },
-    { name: "React", category: "UI", shortCode: "RC" },
-    { name: "Go", category: "Systems", shortCode: "GO" },
-    { name: "PostgreSQL", category: "Data", shortCode: "PG" },
-    { name: "Redis", category: "Cache", shortCode: "RD" },
-    { name: "Kubernetes", category: "Orchestration", shortCode: "K8" },
-    { name: "Terraform", category: "IaC", shortCode: "TF" },
-    { name: "AWS", category: "Cloud", shortCode: "AW" },
-    { name: "Docker", category: "Containers", shortCode: "DK" },
-    { name: "GraphQL", category: "API", shortCode: "GQ" },
-    { name: "Tailwind CSS", category: "Styling", shortCode: "TW" },
+    { name: "Python", category: "AI & Backend", shortCode: "PY" },
+    { name: "Golang", category: "Systems", shortCode: "GO" },
+    { name: "C++", category: "Algorithms", shortCode: "C+" },
+    { name: "Next.js", category: "Frontend", shortCode: "NX" },
+    { name: "React.js", category: "Micro-Frontends", shortCode: "RC" },
+    { name: "React Native", category: "Mobile", shortCode: "RN" },
+    { name: "FastAPI", category: "API", shortCode: "FA" },
     { name: "Node.js", category: "Runtime", shortCode: "NJ" },
-    { name: "OpenTelemetry", category: "Observability", shortCode: "OT" },
+    { name: "Bun", category: "Search Runtime", shortCode: "BN" },
+    { name: "GCP Pub/Sub", category: "Event-Driven", shortCode: "GC" },
+    { name: "AWS EC2 / EKS", category: "Cloud", shortCode: "AW" },
+    { name: "Kubernetes", category: "Containers", shortCode: "K8" },
+    { name: "PostgreSQL", category: "Datastore", shortCode: "PG" },
+    { name: "MongoDB", category: "Datastore", shortCode: "MG" },
+    { name: "Redis", category: "Cache", shortCode: "RD" },
+    { name: "Pinecone", category: "Vector DB", shortCode: "PC" },
+    { name: "OpenSearch / ELK", category: "Observability", shortCode: "OS" },
   ],
   skillsSection: {
-    eyebrow: "Core Engineering",
-    heading: "Built for speed, clarity, and reliability.",
+    eyebrow: "Technical Capabilities",
+    heading: "Full-stack depth from distributed pipelines to micro-frontends.",
     subheading:
-      "Four core disciplines covering the full lifecycle from distributed backend architecture to pixel-accurate interfaces.",
+      "Built across enterprise servicing ecosystems at American Express and high-throughput AI backends at GTMVantage.",
     cards: [
       {
-        id: "systems-architecture",
+        id: "distributed-systems",
         title: "Distributed Systems",
         description:
-          "Event-driven APIs, queues, and fault-tolerant data pipelines in Go and TypeScript.",
-        linkLabel: "See system projects",
+          "Event-driven Pub/Sub architectures, async ingestion pipelines, WebSockets, FastAPI, and Node.js services.",
+        linkLabel: "View system builds",
         href: "#projects",
         image: "/images/skill-systems.png",
-        imageAlt: "Diagram of distributed service nodes connected with resilient message queues",
+        imageAlt:
+          "Event-driven distributed pipeline connecting storage, Pub/Sub messaging, and async workers",
         tone: "sky",
       },
       {
-        id: "fullstack-engineering",
-        title: "Full-Stack Product",
+        id: "frontend-microfrontends",
+        title: "Frontend & Micro-Frontends",
         description:
-          "End-to-end Next.js applications with strict type contracts, caching, and zero layout shift.",
-        linkLabel: "Explore web apps",
+          "Next.js, React.js, React Native, and customer-servicing micro-frontends in the One Amex ecosystem.",
+        linkLabel: "Explore UI work",
         href: "#projects",
         image: "/images/skill-fullstack.png",
-        imageAlt: "Layered full-stack web application interface and API response blocks",
+        imageAlt:
+          "Modular micro-frontend architecture integrated with backend REST APIs",
         tone: "teal",
       },
       {
-        id: "cloud-infrastructure",
-        title: "Cloud & DevOps",
+        id: "cloud-observability",
+        title: "Cloud & Observability",
         description:
-          "Automated Kubernetes deployments, Terraform modules, and zero-downtime CI/CD.",
-        linkLabel: "View track record",
+          "GCP Cloud Functions, AWS EC2/EKS/ECS, Docker, Nginx, PM2, CI/CD, and OpenSearch / ELK monitoring.",
+        linkLabel: "Inspect track record",
         href: "#experience",
         image: "/images/skill-cloud.png",
-        imageAlt: "Multi-region cloud cluster nodes and automated deployment control cards",
+        imageAlt:
+          "Multi-environment cloud infrastructure, containers, and centralized ELK observability",
         tone: "indigo",
       },
       {
-        id: "design-systems",
-        title: "Design Systems",
+        id: "ai-rag-engineering",
+        title: "AI & RAG Pipelines",
         description:
-          "Accessible WCAG AA component libraries, design tokens, and restrained product motion.",
-        linkLabel: "Inspect UI craft",
+          "4-stage serverless RAG workflows, PII-masked LLM inference, Pinecone vector search, and GPT-4o pipelines.",
+        linkLabel: "See AI projects",
         href: "#projects",
         image: "/images/skill-design.png",
-        imageAlt: "Modular design token grid showing buttons, cards, and typographic scales",
+        imageAlt:
+          "Multi-stage serverless RAG pipeline with embedding warm-up and vector search",
         tone: "blue",
       },
     ],
   },
   highlightsSection: {
-    eyebrow: "Impact & Recognition",
-    heading: "Proven delivery across scale, open source, and architecture.",
+    eyebrow: "Achievements & Rankings",
+    heading: "Competitive coding rigor meets production engineering.",
     subheading:
-      "Selected milestones that reflect how I ship dependable software and elevate engineering teams.",
+      "Recognized in global algorithmic contests, national ML hackathons, and open-source programs.",
     cards: [
       {
-        id: "featured-achievement",
-        eyebrow: "Featured Achievement",
-        statOrTitle: "64% Latency Cut",
-        title: "Checkout & Ledger Pipeline Re-Architecture",
+        id: "codevita-gfg",
+        eyebrow: "Global Contests",
+        statOrTitle: "Rank 64 · AIR 14",
+        title: "TCS CodeVita S12 & GFG Job-a-thon",
         description:
-          "Redesigned a multi-region payment ingestion pipeline serving 18M+ monthly events, cutting p99 latency from 410ms to 145ms.",
-        linkLabel: "Read case details",
+          "Global Rank 64 among 537,000+ participants in TCS CodeVita S12 and All-India Rank 14 among 10,000+ in GFG Job-a-thon.",
+        linkLabel: "See coding profile",
         href: "#experience",
         image: "/images/highlight-scale.png",
-        imageAlt: "Throughput and latency improvement bar chart in cold navy and cyan",
+        imageAlt:
+          "Percentile benchmark chart representing global Rank 64 out of 537,000 participants",
         tone: "blue",
       },
       {
-        id: "open-source",
-        eyebrow: "Open Source",
-        statOrTitle: "2.4k+ Stars",
-        title: "VaultKit Typed Config & Edge SDK",
+        id: "amazon-hacktoberfest",
+        eyebrow: "ML & Open Source",
+        statOrTitle: "Top 0.4% OSS",
+        title: "Amazon ML Challenge & Hacktoberfest",
         description:
-          "Maintainer of a zero-dependency TypeScript schema and edge secret-validation toolkit used across 1,200+ production repos.",
-        linkLabel: "View open-source work",
+          "Rank 105 / 12,000+ (top 0.84%) in Amazon ML Challenge 2024 and top 0.4% globally in Hacktoberfest 2024.",
+        linkLabel: "View GitHub & work",
         href: "#projects",
         image: "/images/highlight-oss.png",
-        imageAlt: "Connected node graph representing open-source package modules and releases",
+        imageAlt:
+          "Open-source contribution graph and machine learning pipeline nodes",
         tone: "teal",
       },
       {
-        id: "certification",
-        eyebrow: "Cloud Certification",
-        statOrTitle: "AWS + CKA",
-        title: "Certified Solutions Architect & Kubernetes Admin",
+        id: "cp-ratings",
+        eyebrow: "Algorithmic Ratings",
+        statOrTitle: "1926 Knight",
+        title: "LeetCode Knight · CodeChef 3★",
         description:
-          "Verified production expertise in multi-account AWS security, VPC isolation, and highly available Kubernetes clusters.",
-        linkLabel: "View credentials",
-        href: "#experience",
+          "LeetCode Knight (1926 rating, top 3.9%), CodeChef 3-star (1631 peak), and Codeforces Pupil (1345 peak).",
+        linkLabel: "Explore engineering depth",
+        href: "#about",
         image: "/images/highlight-cert.png",
-        imageAlt: "Cloud architecture certification badge and verified checklist visual",
+        imageAlt:
+          "Competitive programming rating badge highlighting LeetCode Knight 1926",
         tone: "indigo",
       },
     ],
   },
   aboutSection: {
-    eyebrow: "About & Numbers",
-    heading: "Engineering depth paired with product judgment.",
+    eyebrow: "About & Metrics",
+    heading: "Turning complex requirements into fast, observable software.",
     bio: [
-      "Over the past seven years, I have helped startups and high-growth engineering organizations move from brittle monoliths to observable, high-throughput platforms without sacrificing shipping velocity.",
-      "I care deeply about the details users feel every day—sub-second page loads, predictable state transitions, clean error recovery, and codebases that new teammates can understand in an afternoon.",
+      "I am a Software Engineer experienced across frontend and backend development—delivering customer-facing micro-frontends and observability at American Express, and building distributed cloud-native AI systems at GTMVantage.",
+      "Comfortable across both High-Level Design (HLD) and Low-Level Design (LLD), I focus on measurable reliability: cutting AWS API latency by 30%, scaling 5 GB concurrent Pub/Sub ingestion pipelines, and building PII-safe LLM applications.",
     ],
     image: "/images/about-workspace.png",
     imageAlt:
-      "Modular engineering workspace dashboard displaying deployment health, architecture modules, and test coverage",
-    imageCaption: "Production telemetry & release discipline across every stack layer.",
+      "Systems blueprint showing event-driven cloud ingestion, RAG stages, and OpenSearch logging",
+    imageCaption:
+      "From HLD & LLD to production observability on OpenSearch, ELK, GCP, and AWS.",
     stats: [
       {
-        id: "years",
-        value: 7,
-        suffix: "+",
-        label: "Years of Experience",
-        detail: "Building production web & cloud systems",
+        id: "latency",
+        value: 30,
+        suffix: "%",
+        label: "API Latency Reduced",
+        detail: "Via AWS EC2, Nginx, PM2 & DB query tuning",
       },
       {
-        id: "projects",
-        value: 48,
-        suffix: "+",
-        label: "Projects Shipped",
-        detail: "From greenfield MVPs to enterprise scale",
+        id: "upload",
+        value: 5,
+        suffix: " GB",
+        label: "Concurrent File Ingestion",
+        detail: "Across TSV, JSON, PPTX, CSV, PDF & DOCX on GCP",
       },
       {
-        id: "technologies",
-        value: 32,
+        id: "leetcode",
+        value: 1926,
         suffix: "",
-        label: "Core Technologies",
-        detail: "Across TypeScript, Go, cloud, and data",
+        label: "LeetCode Knight Rating",
+        detail: "Ranked in the top 3.9% globally",
       },
       {
-        id: "opensource",
-        value: 1400,
-        suffix: "+",
-        label: "OSS Contributions",
-        detail: "Commits, PRs, and maintained packages",
+        id: "codevita",
+        value: 64,
+        prefix: "#",
+        suffix: "",
+        label: "TCS CodeVita Global Rank",
+        detail: "Out of 537,000+ worldwide participants",
       },
     ],
   },
   projectsSection: {
-    eyebrow: "Selected Work",
-    heading: "Systems & products shipped to production.",
+    eyebrow: "Production & Hackathon Work",
+    heading: "Systems, AI pipelines, and enterprise micro-frontends shipped.",
     subheading:
-      "Filter by discipline to inspect architecture trade-offs, live demos, and source repositories.",
-    categories: ["All", "Full-Stack", "Systems", "Open Source"],
+      "Filter by architecture domain to inspect the cloud pipelines, search services, and enterprise modules I have built.",
+    categories: [
+      "All",
+      "Distributed Systems",
+      "AI & RAG",
+      "Frontend & Enterprise",
+    ],
     items: [
       {
-        id: "pulse-observability",
-        title: "Pulse Observability",
-        category: "Systems",
+        id: "gcp-ingestion-rag",
+        title: "5 GB Event-Driven Ingestion & 4-Stage RAG",
+        organization: "GTMVantage (Xscale Global)",
+        category: "Distributed Systems",
         description:
-          "Real-time distributed tracing and OpenTelemetry ingestion workbench capable of indexing 40,000+ spans per second with sub-20ms query filtering.",
-        impactMetric: "42k spans/sec · 18ms p95",
+          "Asynchronous, distributed document ingestion pipeline on Google Cloud Storage, Pub/Sub, and Cloud Functions supporting concurrent 5 GB uploads across 6 formats—paired with a 4-stage Python serverless RAG pipeline (metadata enrichment, text extraction, normalization, and refinement).",
+        impactMetric: "5 GB concurrent · 4-stage RAG",
         image: "/images/project-pulse.png",
-        imageAlt: "Pulse Observability analytics dashboard with real-time latency bars",
-        techBadges: ["Go", "Next.js", "ClickHouse", "OpenTelemetry", "Kafka"],
-        githubUrl: "https://github.com/alexrivera-dev/pulse-observability",
-        liveUrl: "https://pulse-demo.alexrivera.dev",
+        imageAlt:
+          "Distributed GCP ingestion pipeline and serverless RAG telemetry dashboard",
+        techBadges: [
+          "Python",
+          "GCP Cloud Functions",
+          "Pub/Sub",
+          "Cloud Storage",
+          "Serverless RAG",
+        ],
+        detailsHref: "#experience",
+        githubUrl: "https://github.com/theashu02",
         tone: "sky",
       },
       {
-        id: "vaultkit-sdk",
-        title: "VaultKit SDK",
-        category: "Open Source",
+        id: "bun-hybrid-search",
+        title: "Bun Hybrid Search & Cold-Start Warm-Up",
+        organization: "GTMVantage (Xscale Global)",
+        category: "AI & RAG",
         description:
-          "Zero-dependency TypeScript environment and runtime contract validator for edge runtimes, featuring static key inference and CI diff checks.",
-        impactMetric: "2.4k GitHub stars · 90k/mo npm",
+          "Low-latency hybrid search service built in TypeScript on the Bun runtime, cutting query latency to 0.8–1.2 seconds via Promise chaining and optimized time complexity—backed by a 3-component warm-up mechanism across OpenAI embeddings, Pinecone SDK, and LLMs.",
+        impactMetric: "0.8–1.2s query latency",
         image: "/images/project-vaultkit.png",
-        imageAlt: "VaultKit CLI and TypeScript validation documentation preview",
-        techBadges: ["TypeScript", "Zod", "Edge Runtime", "Vitest"],
-        githubUrl: "https://github.com/alexrivera-dev/vaultkit",
-        liveUrl: "https://vaultkit.alexrivera.dev",
+        imageAlt:
+          "TypeScript Bun hybrid search engine and 3-component cold-start warm-up schematic",
+        techBadges: ["TypeScript", "Bun", "Pinecone", "OpenAI Embeddings", "LLMs"],
+        detailsHref: "#experience",
+        githubUrl: "https://github.com/theashu02",
         tone: "teal",
       },
       {
-        id: "edgegrid-control",
-        title: "EdgeGrid Control Plane",
-        category: "Full-Stack",
+        id: "amex-doc-recommender",
+        title: "PII-Safe AI Document Recommendation Engine",
+        organization: "American Express · 48h Hackathon",
+        category: "AI & RAG",
         description:
-          "Multi-region deployment orchestrator and traffic-routing console for containerized workloads, complete with instant rollback snapshots and audit logs.",
-        impactMetric: "99.98% SLA · 12 regions",
+          "AI-powered document recommendation engine built in a 48-hour hackathon using Amex historical data and LLMs, featuring a document processing pipeline that scores uploaded files against recommended matches and masks PII before LLM processing.",
+        impactMetric: "48h Hackathon · PII Masking",
         image: "/images/project-edgegrid.png",
-        imageAlt: "EdgeGrid multi-region deployment control plane interface",
-        techBadges: ["Next.js", "PostgreSQL", "Kubernetes", "Terraform", "Tailwind"],
-        githubUrl: "https://github.com/alexrivera-dev/edgegrid",
-        liveUrl: "https://edgegrid.alexrivera.dev",
+        imageAlt:
+          "Document recommendation and PII masking pipeline before LLM scoring",
+        techBadges: ["Python", "LLMs", "PII Masking", "Document Scoring", "REST APIs"],
+        detailsHref: "#experience",
+        githubUrl: "https://github.com/theashu02",
         tone: "indigo",
       },
       {
-        id: "strata-ui-engine",
-        title: "Strata Design Engine",
-        category: "Full-Stack",
+        id: "one-amex-microfrontend",
+        title: "One Amex Micro-Frontends & Global Disputes PoC",
+        organization: "American Express",
+        category: "Frontend & Enterprise",
         description:
-          "WCAG AA compliant component foundation and multi-theme token compiler built with React 19, Base UI primitives, and automated visual regression tests.",
-        impactMetric: "100 Lighthouse A11y · 48 primitives",
+          "Built and configured the ISP Billing Enquiry Offline customer-servicing micro-frontend with E2, E2SL, and DEV CI/CD pipelines, contributed to 5 ISP Root fraud/dispute modules, integrated structured OpenSearch/ELK logging, and developed a Global Disputes Management PoC on Pega React SDK.",
+        impactMetric: "5 ISP Root modules · ELK",
         image: "/images/project-strata.png",
-        imageAlt: "Strata Design Engine token matrix and accessible component showcase",
-        techBadges: ["React 19", "TypeScript", "shadcn/ui", "Motion", "Playwright"],
-        githubUrl: "https://github.com/alexrivera-dev/strata-ui",
-        liveUrl: "https://strata.alexrivera.dev",
+        imageAlt:
+          "Enterprise micro-frontend architecture and OpenSearch observability workflow",
+        techBadges: [
+          "React.js",
+          "Micro-Frontends",
+          "Pega React SDK",
+          "OpenSearch / ELK",
+          "CI/CD",
+        ],
+        detailsHref: "#experience",
+        githubUrl: "https://github.com/theashu02",
         tone: "blue",
+      },
+      {
+        id: "unified-crm-gpt4o",
+        title: "Unified Zoho & HubSpot CRM Prediction Dashboard",
+        organization: "GTMVantage (Xscale Global)",
+        category: "Frontend & Enterprise",
+        description:
+          "Analytics dashboard built with Recharts unifying Zoho and HubSpot CRM data, automated Nodemailer cron notifications, and a multi-stage OpenAI GPT-4o filtering pipeline—deployed on AWS EC2, Nginx, and PM2 with 30% faster API response times.",
+        impactMetric: "-30% AWS API latency · GPT-4o",
+        image: "/images/project-pulse.png",
+        imageAlt:
+          "Unified CRM analytics dashboard combining Zoho, HubSpot, and GPT-4o predictions",
+        techBadges: [
+          "React.js",
+          "Recharts",
+          "OpenAI GPT-4o",
+          "AWS EC2 / PM2",
+          "Nodemailer",
+        ],
+        detailsHref: "#experience",
+        githubUrl: "https://github.com/theashu02",
+        tone: "sky",
       },
     ],
   },
   experienceSection: {
-    eyebrow: "Track Record & Credentials",
-    heading: "Security-minded execution from architecture to release.",
+    eyebrow: "Experience & Education",
+    heading: "Enterprise reliability and rapid zero-to-one execution.",
     subheading:
-      "Seven years leading high-reliability engineering initiatives across fintech, developer infrastructure, and SaaS platforms.",
+      "Track record across customer-servicing micro-frontends at American Express, cloud-native AI pipelines at GTMVantage, and B.Tech ECE at MMMUT.",
     experiences: [
       {
-        id: "northstar-cloud",
-        role: "Senior Software Engineer, Platform",
-        company: "Northstar Cloud Systems",
-        period: "2023 — Present",
-        location: "San Francisco, CA",
+        id: "american-express",
+        role: "Software Engineer Trainee",
+        company: "American Express",
+        period: "Jan 2026 — Present",
+        location: "Gurugram, India",
         summary:
-          "Technical lead for the core developer control plane and distributed billing ingestion pipeline serving 4,500+ enterprise teams.",
+          "Engineering customer-servicing micro-frontends, centralized observability, and AI hackathon prototypes inside the One Amex ecosystem.",
         wins: [
-          "Re-architected event ingestion in Go + Kafka, reducing p99 processing latency by 64% under peak traffic.",
-          "Led migration to Next.js App Router with streaming RSC, improving Core Web Vitals LCP from 2.9s to 1.1s.",
-          "Established zero-trust service boundaries, automated RBAC audits, and SOC 2 compliance telemetry.",
+          "Implemented structured logging across child modules to capture API activity, errors, and user interactions for centralized OpenSearch and ELK debugging.",
+          "Built and configured the ISP Billing Enquiry Offline customer-servicing child module, including CI/CD and testing pipelines for E2, E2SL, and DEV environments.",
+          "Built an AI-powered document recommendation engine in a 48-hour hackathon using Amex historical data and LLMs with automated PII masking before LLM processing.",
+          "Developed an end-to-end Global Disputes Management modernization proof of concept using Pega React SDK integrated with backend RESTful APIs.",
+          "Contributed to 5 ISP Root child modules supporting fraud and dispute resolution workflows, and authored Confluence API integration guides documenting 2 systems.",
         ],
       },
       {
-        id: "kestrel-fintech",
-        role: "Software Engineer II",
-        company: "Kestrel Financial",
-        period: "2021 — 2023",
-        location: "Remote",
+        id: "gtmvantage",
+        role: "Software Developer",
+        company: "GTMVantage (Xscale Global)",
+        period: "Feb 2025 — Jan 2026",
+        location: "New Delhi, India",
         summary:
-          "Owned full-stack ledger dashboards, idempotent webhook delivery, and real-time reconciliation tooling.",
+          "Architected distributed GCP ingestion pipelines, low-latency Bun hybrid search, AWS backend infrastructure, and GPT-4o CRM tooling.",
         wins: [
-          "Built idempotent webhook dispatcher sustaining 99.99% delivery reliability across 18M+ monthly transactions.",
-          "Designed an internal TypeScript SDK and design system adopted by 6 product squads.",
-          "Cut CI test suite duration from 24 minutes to 5 minutes via parallelized integration containers.",
-        ],
-      },
-      {
-        id: "verve-labs",
-        role: "Full-Stack Software Engineer",
-        company: "Verve Digital Labs",
-        period: "2019 — 2021",
-        location: "Austin, TX",
-        summary:
-          "Delivered high-traffic B2B analytics portals, GraphQL API gateways, and automated observability dashboards.",
-        wins: [
-          "Shipped real-time Postgres + Redis query caching layer that cut database CPU utilization by 48%.",
-          "Implemented strict WCAG AA accessibility standards across customer-facing workflows.",
+          "Designed an asynchronous, distributed, event-driven document ingestion pipeline on Google Cloud Storage, Pub/Sub, and Cloud Functions supporting concurrent uploads up to 5 GB across TSV, JSON, PPTX, CSV, PDF, and DOCX.",
+          "Built and optimized AWS infrastructure (EC2, Nginx, PM2) with CI/CD pipelines, reducing API latency by 30% through database query and server optimizations.",
+          "Created a 4-stage serverless RAG pipeline in Python on Google Cloud Functions: metadata enrichment, document text extraction, normalization, and refinement.",
+          "Implemented a low-latency hybrid search service in TypeScript on the Bun runtime, cutting query latency to 0.8–1.2 seconds via Promise chaining and optimized time complexity.",
+          "Built a warm-up mechanism preventing cold starts across 3 components (OpenAI embedding model, Pinecone SDK, and LLMs) to improve response consistency.",
+          "Built a CRM dashboard (Recharts) unifying Zoho and HubSpot data with Nodemailer cron notifications and a multi-stage OpenAI GPT-4o prediction filtering pipeline.",
         ],
       },
     ],
     education: [
       {
-        id: "ut-austin",
-        degree: "B.S. in Computer Science",
-        institution: "University of Texas at Austin",
-        period: "2015 — 2019",
-        location: "Austin, TX",
+        id: "mmmut",
+        degree: "B.Tech, Electronics and Communication Engineering",
+        institution: "Madan Mohan Malaviya University of Technology",
+        period: "Nov 2021 — May 2025",
+        location: "Gorakhpur, India",
         summary:
-          "Focused on distributed systems, compilers, operating systems, and human-computer interaction.",
+          "Coursework and self-driven engineering focused on Data Structures & Algorithms, OOP, High-Level Design (HLD), Low-Level Design (LLD), and Distributed Systems.",
         highlights: [
-          "Graduated with Honors · GPA 3.87 / 4.0",
-          "Undergraduate Systems Lab Teaching Assistant for Operating Systems & Networking",
+          "Graduated May 2025 while transitioning directly into production software engineering at GTMVantage and American Express.",
+          "Applied systems fundamentals to competitive programming (LeetCode Knight 1926, TCS CodeVita Global Rank 64).",
         ],
       },
       {
-        id: "cloud-certs",
-        degree: "Cloud & Infrastructure Certifications",
-        institution: "AWS & Cloud Native Computing Foundation",
-        period: "2022 — 2025",
-        location: "Verified Credentials",
+        id: "achievements-profile",
+        degree: "Competitive Programming & Open Source Honors",
+        institution: "National & Global Engineering Benchmarks",
+        period: "2024 — 2025",
+        location: "Verified Rankings",
         summary:
-          "Ongoing verification in cloud security architecture, Kubernetes operations, and zero-downtime delivery.",
+          "Consistent top-percentile performance in algorithmic problem solving, machine learning challenges, and open-source contributions.",
         highlights: [
-          "AWS Certified Solutions Architect — Associate",
-          "Certified Kubernetes Administrator (CKA)",
+          "GFG Job-a-thon: AIR 14 among 10,000+ participants · TCS CodeVita S12: Global Rank 64 among 537,000+.",
+          "Amazon ML Challenge 2024: Rank 105 / 12,000+ (top 0.84%) · Hacktoberfest 2024: Top 0.4% globally.",
+          "LeetCode Knight (1926, top 3.9%) · CodeChef 3-star (peak 1631) · Codeforces Pupil (peak 1345).",
         ],
       },
     ],
     statsStrip: [
       {
-        id: "sla",
-        value: "99.98%",
-        label: "Production Uptime",
-        detail: "Across multi-region APIs & web platforms",
+        id: "gfg",
+        value: "AIR 14",
+        label: "GFG Job-a-thon",
+        detail: "Out of 10,000+ engineering participants",
       },
       {
-        id: "latency",
-        value: "<20ms",
-        label: "P95 Edge Response",
-        detail: "Measured across cached RSC & Go services",
+        id: "codevita",
+        value: "Rank 64",
+        label: "TCS CodeVita S12",
+        detail: "Global rank among 537,000+ participants",
       },
       {
-        id: "aws",
-        value: "AWS SAA",
-        label: "Certified Architect",
-        detail: "Security, VPC & resilience verified",
+        id: "amazon-ml",
+        value: "Top 0.84%",
+        label: "Amazon ML Challenge",
+        detail: "Rank 105 out of 12,000+ competing teams",
       },
       {
-        id: "cka",
-        value: "CKA",
-        label: "Kubernetes Admin",
-        detail: "CNCF production cluster operations",
+        id: "hacktoberfest",
+        value: "Top 0.4%",
+        label: "Hacktoberfest 2024",
+        detail: "Global open-source contributor percentile",
       },
     ],
   },
   contactSection: {
-    eyebrow: "Start a Conversation",
+    eyebrow: "Let's Connect",
     heading: "Let's build something together.",
     subline:
-      "Hiring for a Senior or Staff Software Engineering team, or need architectural help shipping a critical product? Drop a note below.",
-    email: "hello@alexrivera.dev",
+      "Open to discussing distributed systems, cloud-native backends, full-stack product engineering, or software engineering opportunities.",
+    email: "theashuchauhan02@gmail.com",
+    phone: "+91-9555986066",
+    phoneHref: "tel:+919555986066",
     responseWindow: "Usually replies within 24 hours",
-    locationNote: "Based in San Francisco · Available globally",
+    locationNote: "Gurugram, India · +91-9555986066",
   },
   footer: {
     tagline:
-      "Senior Software Engineer crafting resilient systems, clean interfaces, and dependable developer tools.",
+      "Software Engineer specializing in distributed systems, cloud-native backends, micro-frontends, and AI applications.",
     columns: [
       {
         heading: "Navigate",
         links: [
           { label: "Home", href: "#top" },
           { label: "Capabilities", href: "#skills" },
-          { label: "Highlights", href: "#highlights" },
-          { label: "About & Stats", href: "#about" },
+          { label: "Achievements", href: "#highlights" },
+          { label: "About & Metrics", href: "#about" },
           { label: "Experience", href: "#experience" },
         ],
       },
       {
-        heading: "Projects",
+        heading: "Featured Work",
         links: [
-          { label: "Pulse Observability", href: "#projects" },
-          { label: "VaultKit SDK", href: "#projects" },
-          { label: "EdgeGrid Control Plane", href: "#projects" },
-          { label: "Strata Design Engine", href: "#projects" },
+          { label: "5 GB GCP Ingestion & RAG", href: "#projects" },
+          { label: "Bun Hybrid Search Engine", href: "#projects" },
+          { label: "PII-Safe AI Recommender", href: "#projects" },
+          { label: "One Amex Micro-Frontends", href: "#projects" },
         ],
       },
       {
-        heading: "Social",
+        heading: "Profiles",
         links: [
           {
-            label: "GitHub",
-            href: "https://github.com/alexrivera-dev",
+            label: "GitHub (theashu02)",
+            href: "https://github.com/theashu02",
             external: true,
           },
           {
-            label: "LinkedIn",
-            href: "https://linkedin.com/in/alexrivera-dev",
-            external: true,
-          },
-          {
-            label: "X / Twitter",
-            href: "https://x.com/alexrivera_dev",
+            label: "LinkedIn (theashuchauhan)",
+            href: "https://linkedin.com/in/theashuchauhan",
             external: true,
           },
         ],
@@ -620,11 +687,16 @@ export const portfolioData: PortfolioData = {
         heading: "Contact",
         links: [
           { label: "Send a Message", href: "#contact" },
-          { label: "hello@alexrivera.dev", href: "mailto:hello@alexrivera.dev" },
-          { label: "San Francisco, CA", href: "#contact" },
+          {
+            label: "theashuchauhan02@gmail.com",
+            href: "mailto:theashuchauhan02@gmail.com",
+          },
+          { label: "+91-9555986066", href: "tel:+919555986066" },
+          { label: "Gurugram, India", href: "#contact" },
         ],
       },
     ],
-    copyright: "© 2026 Alex Rivera. Built with Next.js, Tailwind CSS, and shadcn/ui.",
+    copyright:
+      "© 2026 Ashutosh Chauhan. Built with Next.js, Tailwind CSS, and shadcn/ui.",
   },
 };

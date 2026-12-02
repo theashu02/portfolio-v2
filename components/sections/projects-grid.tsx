@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowRight, Code2 } from "lucide-react";
 import { cn } from "cn";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
 import { getToneSurfaceClass } from "@/lib/card-tones";
@@ -44,16 +44,16 @@ export function ProjectsGrid({
         {filteredProjects.map((project) => (
           <article
             key={project.id}
-            className="card-lift flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-border bg-card p-6 sm:p-8"
+            className="card-lift flex h-full flex-col justify-between overflow-hidden rounded-none border border-border bg-card p-6 sm:p-8"
           >
             <div>
               <div
                 className={cn(
-                  "overflow-hidden rounded-2xl border p-2.5",
+                  "overflow-hidden rounded-none border p-2.5",
                   getToneSurfaceClass(project.tone)
                 )}
               >
-                <div className="overflow-hidden rounded-xl">
+                <div className="overflow-hidden rounded-none">
                   <Image
                     src={project.image}
                     alt={project.imageAlt}
@@ -66,7 +66,10 @@ export function ProjectsGrid({
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-                <Badge variant="secondary">{project.category}</Badge>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="secondary">{project.category}</Badge>
+                  <Badge variant="outline">{project.organization}</Badge>
+                </div>
                 <span className="font-mono text-xs font-semibold text-primary dark:text-secondary-accent">
                   {project.impactMetric}
                 </span>
@@ -91,16 +94,14 @@ export function ProjectsGrid({
 
             <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
               <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={project.detailsHref}
                 className={cn(
                   buttonVariants({ variant: "default", size: "default" }),
                   "pill-cta"
                 )}
               >
-                <span>Live Demo</span>
-                <ArrowUpRight className="pill-arrow size-4" aria-hidden="true" />
+                <span>Role &amp; Architecture</span>
+                <ArrowRight className="pill-arrow size-4" aria-hidden="true" />
               </a>
 
               <a
@@ -113,7 +114,7 @@ export function ProjectsGrid({
                 )}
               >
                 <Code2 className="size-4" aria-hidden="true" />
-                <span>Source</span>
+                <span>GitHub</span>
               </a>
             </div>
           </article>

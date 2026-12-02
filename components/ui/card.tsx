@@ -11,8 +11,8 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-5 overflow-hidden rounded-3xl border border-border bg-card p-6 text-card-foreground md:p-8",
-        size === "sm" && "gap-4 rounded-2xl p-5",
+        "group/card flex flex-col gap-5 overflow-hidden rounded-none border border-border bg-card p-6 text-card-foreground md:p-8",
+        size === "sm" && "gap-4 rounded-none p-5",
         className
       )}
       {...props}

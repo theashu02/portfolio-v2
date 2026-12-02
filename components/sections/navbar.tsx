@@ -65,10 +65,10 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <a
           href="#top"
-          className="inline-flex items-center gap-3 rounded-full py-1 pr-2 text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-3 rounded-none py-1 pr-2 text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`${site.name} — Back to top`}
         >
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary font-heading text-sm font-bold text-primary-foreground">
+          <span className="flex size-9 items-center justify-center rounded-none bg-primary font-heading text-sm font-bold text-primary-foreground">
             {site.monogram}
           </span>
           <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
@@ -84,7 +84,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted-text transition-colors hover:bg-surface-alt hover:text-foreground"
+              className="rounded-none px-4 py-2 text-sm font-medium text-muted-text transition-colors hover:bg-surface-alt hover:text-foreground"
             >
               {item.label}
             </a>
@@ -112,7 +112,7 @@ export function Navbar() {
                   variant="outline"
                   size="icon"
                   aria-label="Open navigation menu"
-                  className="rounded-full lg:hidden"
+                  className="rounded-none lg:hidden"
                 />
               }
             >
@@ -121,7 +121,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-full max-w-xs sm:max-w-sm">
               <SheetHeader className="text-left">
                 <SheetTitle className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-xs font-bold text-primary-foreground">
+                  <span className="flex size-8 items-center justify-center rounded-none bg-primary text-xs font-bold text-primary-foreground">
                     {site.monogram}
                   </span>
                   {site.name}
@@ -141,7 +141,7 @@ export function Navbar() {
                     render={
                       <a
                         href={item.href}
-                        className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-surface-alt"
+                        className="flex items-center justify-between rounded-none px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-surface-alt"
                       />
                     }
                   >

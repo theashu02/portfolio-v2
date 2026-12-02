@@ -12,10 +12,10 @@ const ContactForm = dynamic(
     ssr: false,
     loading: () => (
       <div className="space-y-4 py-4" aria-busy="true">
-        <div className="h-12 rounded-xl bg-surface-dark" />
-        <div className="h-12 rounded-xl bg-surface-dark" />
-        <div className="h-32 rounded-xl bg-surface-dark" />
-        <div className="h-12 w-44 rounded-full bg-surface-dark" />
+        <div className="h-12 rounded-none bg-surface-dark" />
+        <div className="h-12 rounded-none bg-surface-dark" />
+        <div className="h-32 rounded-none bg-surface-dark" />
+        <div className="h-12 w-44 rounded-none bg-surface-dark" />
       </div>
     ),
   }

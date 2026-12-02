@@ -19,11 +19,20 @@ export default function HomePage() {
     description: site.description,
     url: site.canonicalUrl,
     email: site.email,
+    telephone: site.phone,
+    worksFor: {
+      "@type": "Organization",
+      name: "American Express",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Madan Mohan Malaviya University of Technology",
+    },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "San Francisco",
-      addressRegion: "CA",
-      addressCountry: "US",
+      addressLocality: "Gurugram",
+      addressRegion: "HR",
+      addressCountry: "IN",
     },
     sameAs: site.sameAs,
     knowsAbout: portfolioData.techStack.map((item) => item.name),

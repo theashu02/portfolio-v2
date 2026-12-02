@@ -35,18 +35,18 @@ export function ExperienceSection() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-12 rounded-[32px] border border-border-dark bg-surface-dark-alt p-6 text-foreground-on-dark sm:p-10">
+          <div className="mt-12 rounded-none border border-border-dark bg-surface-dark-alt p-6 text-foreground-on-dark sm:p-10">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-dark pb-6">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                <span className="flex size-10 items-center justify-center rounded-none bg-primary text-primary-foreground">
                   <ShieldCheck className="size-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-heading text-lg font-bold sm:text-xl">
-                    Reliability Benchmarks &amp; Certifications
+                    Competitive Rankings &amp; Global Benchmarks
                   </h3>
                   <p className="text-sm text-muted-on-dark">
-                    Production SLAs, latency targets, and verified cloud credentials.
+                    Verified percentiles across algorithmic coding, ML challenges, and open source.
                   </p>
                 </div>
               </div>
@@ -55,7 +55,7 @@ export function ExperienceSection() {
             <StaggerContainer className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {experienceSection.statsStrip.map((item) => (
                 <StaggerItem key={item.id}>
-                  <div className="rounded-2xl border border-border-dark bg-surface-dark p-5">
+                  <div className="rounded-none border border-border-dark bg-surface-dark p-5">
                     <p className="font-heading text-3xl font-bold tracking-tight text-secondary-accent sm:text-4xl">
                       {item.value}
                     </p>

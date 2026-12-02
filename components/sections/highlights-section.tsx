@@ -35,17 +35,17 @@ export function HighlightsSection() {
             <StaggerItem key={card.id} className="h-full">
               <article
                 className={cn(
-                  "card-lift flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-background p-6 sm:p-7"
+                  "card-lift flex h-full flex-col justify-between overflow-hidden rounded-none border bg-background p-6 sm:p-7"
                 )}
               >
                 <div>
                   <div
                     className={cn(
-                      "overflow-hidden rounded-2xl border p-2",
+                      "overflow-hidden rounded-none border p-2",
                       getToneSurfaceClass(card.tone)
                     )}
                   >
-                    <div className="overflow-hidden rounded-xl">
+                    <div className="overflow-hidden rounded-none">
                       <Image
                         src={card.image}
                         alt={card.imageAlt}

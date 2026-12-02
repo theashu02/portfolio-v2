@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Ubuntu, Ubuntu_Mono } from "next/font/google";
 import { cn } from "cn";
 import { portfolioData } from "@/data/portfolio";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -9,21 +9,17 @@ import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import "./globals.css";
 
-const inter = Inter({
+const ubuntu = Ubuntu({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-ubuntu",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const ubuntuMono = Ubuntu_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-ubuntu-mono",
   display: "swap",
 });
 
@@ -61,7 +57,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: portfolioData.site.shortTitle,
     description: portfolioData.site.description,
-    creator: "@alexrivera_dev",
   },
   robots: {
     index: true,
@@ -84,12 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        "h-full",
-        inter.variable,
-        spaceGrotesk.variable,
-        jetbrainsMono.variable
-      )}
+      className={cn("h-full", ubuntu.variable, ubuntuMono.variable)}
     >
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <ThemeProvider
@@ -102,7 +92,7 @@ export default function RootLayout({
             <SmoothScrollProvider>
               <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-none focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
               >
                 Skip to main content
               </a>
