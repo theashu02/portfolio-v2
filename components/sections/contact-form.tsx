@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -63,23 +63,18 @@ export function ContactForm() {
 
   if (submittedName) {
     return (
-      <div
-        role="status"
-        className="flex flex-col items-start gap-4 rounded-none border border-border-dark bg-surface-dark p-6 sm:p-8"
-      >
-        <span className="flex size-12 items-center justify-center rounded-none bg-secondary-accent text-secondary-accent-foreground">
-          <CheckCircle2 className="size-6" aria-hidden="true" />
-        </span>
-        <h3 className="font-heading text-2xl font-bold text-foreground-on-dark">
+      <div role="status" className="space-y-4 py-4">
+        <p className="type-mono-label text-primary">Sent</p>
+        <h3 className="type-h2 text-foreground">
           Message received, {submittedName}.
         </h3>
-        <p className="text-sm leading-relaxed text-muted-on-dark sm:text-base">
-          Thanks for reaching out. Your note passed validation and has been logged
-          — expect a reply within one business day.
+        <p className="type-body text-muted-foreground">
+          Thanks for reaching out. Your note passed validation and has been
+          logged—expect a reply within one business day.
         </p>
         <Button
           type="button"
-          variant="cyan"
+          variant="outline"
           onClick={() => setSubmittedName(null)}
           className="mt-2"
         >
@@ -94,20 +89,19 @@ export function ContactForm() {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="space-y-5"
+        className="space-y-6"
       >
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-foreground-on-dark">Name</FormLabel>
+                <FormLabel>Name</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="Saurabh Verma"
                     autoComplete="name"
-                    className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
                     {...field}
                   />
                 </FormControl>
@@ -121,13 +115,12 @@ export function ContactForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-foreground-on-dark">Email</FormLabel>
+                <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
                     type="email"
                     placeholder="saurabh@company.com"
                     autoComplete="email"
-                    className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
                     {...field}
                   />
                 </FormControl>
@@ -142,11 +135,10 @@ export function ContactForm() {
           name="subject"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-foreground-on-dark">Topic</FormLabel>
+              <FormLabel>Topic</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Staff Frontend / Systems Role or Architecture Review"
-                  className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
+                  placeholder="Backend Systems Role or Architecture Review"
                   {...field}
                 />
               </FormControl>
@@ -160,11 +152,10 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-foreground-on-dark">Message</FormLabel>
+              <FormLabel>Message</FormLabel>
               <FormControl>
                 <Textarea
                   placeholder="Share your timeline, team context, or technical challenge..."
-                  className="border-border-dark bg-surface-dark text-foreground-on-dark placeholder:text-muted-on-dark focus-visible:ring-secondary-accent"
                   {...field}
                 />
               </FormControl>
@@ -174,27 +165,27 @@ export function ContactForm() {
         />
 
         {serverError ? (
-          <p role="alert" className="text-sm font-medium text-secondary-accent">
+          <p role="alert" className="type-small font-medium text-primary">
             {serverError}
           </p>
         ) : null}
 
         <Button
           type="submit"
-          variant="cyan"
-          size="xl"
+          variant="default"
+          size="lg"
           disabled={form.formState.isSubmitting}
-          className="pill-cta w-full sm:w-auto"
+          className="w-full sm:w-auto"
         >
           {form.formState.isSubmitting ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              <span>Sending...</span>
+              <span>Sending</span>
             </>
           ) : (
             <>
               <span>Send Message</span>
-              <ArrowRight className="pill-arrow size-4" aria-hidden="true" />
+              <ArrowRight className="arrow-shift size-4" aria-hidden="true" />
             </>
           )}
         </Button>

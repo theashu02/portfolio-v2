@@ -95,11 +95,7 @@ function FormLabel({
       data-slot="form-label"
       data-error={Boolean(error)}
       htmlFor={formItemId}
-      className={cn(
-        "text-sm font-semibold tracking-tight",
-        error && "text-secondary-accent",
-        className
-      )}
+      className={cn(error && "text-primary", className)}
       {...props}
     />
   );
@@ -132,7 +128,7 @@ function FormDescription({
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn("text-xs text-muted-on-dark", className)}
+      className={cn("type-small text-muted-foreground", className)}
       {...props}
     />
   );
@@ -155,7 +151,7 @@ function FormMessage({
       data-slot="form-message"
       id={formMessageId}
       role="alert"
-      className={cn("text-xs font-medium text-secondary-accent", className)}
+      className={cn("font-mono text-xs font-medium text-primary", className)}
       {...props}
     >
       {body}

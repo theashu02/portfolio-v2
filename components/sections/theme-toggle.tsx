@@ -28,24 +28,23 @@ export function ThemeToggle() {
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon"
             aria-label={
               isDark ? "Switch to light mode" : "Switch to dark mode"
             }
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="rounded-none"
           />
         }
       >
         {isDark ? (
-          <Sun className="size-4 text-secondary-accent" aria-hidden="true" />
+          <Sun className="size-4 text-foreground" aria-hidden="true" />
         ) : (
-          <Moon className="size-4 text-primary" aria-hidden="true" />
+          <Moon className="size-4 text-foreground" aria-hidden="true" />
         )}
       </TooltipTrigger>
       <TooltipContent>
-        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+        {isDark ? "Light mode" : "Dark mode"}
       </TooltipContent>
     </Tooltip>
   );

@@ -1,6 +1,5 @@
 import { portfolioData } from "@/data/portfolio";
 import { Reveal } from "@/components/animations/motion-primitives";
-import { SectionHeader } from "./section-header";
 import { ProjectsGrid } from "./projects-grid";
 
 export function ProjectsSection() {
@@ -10,20 +9,14 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="bg-background py-24 md:py-36"
+      className="border-t border-border py-24 md:py-36"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12">
         <Reveal>
-          <SectionHeader
-            headingId="projects-heading"
+          <ProjectsGrid
             eyebrow={projectsSection.eyebrow}
             heading={projectsSection.heading}
             subheading={projectsSection.subheading}
-          />
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <ProjectsGrid
             categories={projectsSection.categories}
             items={projectsSection.items}
           />

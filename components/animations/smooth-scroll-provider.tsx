@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { MotionConfig } from "motion/react";
 
 const LenisScroller = dynamic(
   () => import("./lenis-scroller").then((mod) => mod.LenisScroller),
@@ -9,27 +9,17 @@ const LenisScroller = dynamic(
 );
 
 /**
- * Provides global Motion reduced-motion policy, lazy-loaded Lenis smooth scrolling,
- * and a subtle initial page-load opacity transition.
+ * Provides global Motion reduced-motion policy and lazy-loaded Lenis smooth scrolling.
  */
 export function SmoothScrollProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <MotionConfig reducedMotion="user">
       <LenisScroller />
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.35, ease: "easeOut" }}
-        className="flex min-h-screen flex-col"
-      >
-        {children}
-      </motion.div>
+      <div className="flex min-h-screen flex-col">{children}</div>
     </MotionConfig>
   );
 }

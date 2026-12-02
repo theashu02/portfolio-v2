@@ -1,15 +1,6 @@
 "use client";
 
-import { CheckCircle2, GraduationCap, Briefcase } from "lucide-react";
 import type { EducationItem, ExperienceItem } from "@/data/portfolio";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function ExperienceTabs({
@@ -20,104 +11,90 @@ export function ExperienceTabs({
   education: EducationItem[];
 }) {
   return (
-    <Tabs defaultValue="experience" className="mt-10">
+    <Tabs defaultValue="experience">
       <TabsList aria-label="Experience and education switcher">
-        <TabsTrigger value="experience">
-          <Briefcase className="size-4" aria-hidden="true" />
-          <span>Experience</span>
-        </TabsTrigger>
-        <TabsTrigger value="education">
-          <GraduationCap className="size-4" aria-hidden="true" />
-          <span>Education &amp; Certs</span>
-        </TabsTrigger>
+        <TabsTrigger value="experience">Experience</TabsTrigger>
+        <TabsTrigger value="education">Education &amp; Rankings</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="experience" className="mt-2">
-        <div className="space-y-5">
+      <TabsContent value="experience" className="mt-4">
+        <div className="divide-y divide-border border-t border-b border-border">
           {experiences.map((item) => (
-            <Card
+            <article
               key={item.id}
-              className="rounded-none border border-border bg-background p-6 sm:p-8"
+              className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-6"
             >
-              <CardHeader className="gap-3 sm:flex sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <CardTitle className="text-xl sm:text-2xl">
-                    {item.role}
-                  </CardTitle>
-                  <CardDescription className="mt-1 font-semibold text-primary dark:text-secondary-accent">
-                    {item.company} · {item.location}
-                  </CardDescription>
-                </div>
-                <Badge variant="secondary" className="shrink-0 font-mono">
-                  {item.period}
-                </Badge>
-              </CardHeader>
+              <div className="sm:col-span-4">
+                <p className="type-mono-label text-primary">{item.period}</p>
+                <p className="type-small mt-1.5 text-muted-foreground">
+                  {item.location}
+                </p>
+              </div>
 
-              <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-muted-text sm:text-base">
+              <div className="sm:col-span-8">
+                <h3 className="type-h3 text-foreground">{item.role}</h3>
+                <p className="type-small mt-1 font-medium text-foreground">
+                  {item.company}
+                </p>
+                <p className="type-small mt-3 max-w-[60ch] text-muted-foreground">
                   {item.summary}
                 </p>
 
-                <ul className="grid grid-cols-1 gap-2.5 pt-1">
+                <ul className="mt-4 space-y-2.5">
                   {item.wins.map((win) => (
                     <li
                       key={win}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground sm:text-base"
+                      className="type-small flex items-start gap-3 text-foreground"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 size-5 shrink-0 text-primary dark:text-secondary-accent"
+                      <span
+                        className="font-mono text-muted-foreground select-none"
                         aria-hidden="true"
-                      />
+                      >
+                        —
+                      </span>
                       <span>{win}</span>
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
       </TabsContent>
 
-      <TabsContent value="education" className="mt-2">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {education.map((edu) => (
-            <Card
+      <TabsContent value="education" className="mt-4">
+        <div className="grid grid-cols-1 divide-y divide-border border-t border-b border-border md:grid-cols-2 md:divide-x md:divide-y-0">
+          {education.map((edu, index) => (
+            <article
               key={edu.id}
-              className="rounded-none border border-border bg-background p-6 sm:p-8"
+              className={index === 0 ? "py-8 md:pr-8" : "py-8 md:pl-8"}
             >
-              <CardHeader className="gap-3">
-                <Badge variant="secondary" className="w-fit font-mono">
-                  {edu.period}
-                </Badge>
-                <CardTitle className="text-xl sm:text-2xl">
-                  {edu.degree}
-                </CardTitle>
-                <CardDescription className="font-semibold text-primary dark:text-secondary-accent">
-                  {edu.institution} · {edu.location}
-                </CardDescription>
-              </CardHeader>
+              <p className="type-mono-label text-primary">{edu.period}</p>
+              <h3 className="type-h3 mt-2 text-foreground">{edu.degree}</h3>
+              <p className="type-small mt-1 font-medium text-foreground">
+                {edu.institution} · {edu.location}
+              </p>
+              <p className="type-small mt-3 text-muted-foreground">
+                {edu.summary}
+              </p>
 
-              <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-muted-text sm:text-base">
-                  {edu.summary}
-                </p>
-
-                <ul className="space-y-2.5">
-                  {edu.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground sm:text-base"
+              <ul className="mt-4 space-y-2">
+                {edu.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="type-small flex items-start gap-3 text-foreground"
+                  >
+                    <span
+                      className="font-mono text-muted-foreground select-none"
+                      aria-hidden="true"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 size-5 shrink-0 text-primary dark:text-secondary-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+                      —
+                    </span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </TabsContent>

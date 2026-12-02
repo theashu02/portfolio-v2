@@ -2,123 +2,160 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "cn";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
-import { getToneSurfaceClass } from "@/lib/card-tones";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SectionHeader } from "./section-header";
 
 export function ProjectsGrid({
+  eyebrow,
+  heading,
+  subheading,
   categories,
   items,
 }: {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
   categories: ProjectCategory[];
   items: ProjectItem[];
 }) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const filteredProjects =
     selectedCategory === "All"
       ? items
       : items.filter((project) => project.category === selectedCategory);
 
+  const activePreview =
+    filteredProjects.find((item) => item.id === hoveredId) ??
+    filteredProjects[0] ??
+    null;
+
   return (
-    <div className="mt-10">
-      <Tabs
-        value={selectedCategory}
-        onValueChange={(value) => setSelectedCategory(value as ProjectCategory)}
-      >
-        <TabsList aria-label="Filter projects by category">
-          {categories.map((category) => (
-            <TabsTrigger key={category} value={category}>
-              {category}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28">
+          <SectionHeader
+            headingId="projects-heading"
+            indexLabel="05"
+            eyebrow={eyebrow}
+            heading={heading}
+            subheading={subheading}
+          />
 
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {filteredProjects.map((project) => (
-          <article
-            key={project.id}
-            className="card-lift flex h-full flex-col justify-between overflow-hidden rounded-none border border-border bg-card p-6 sm:p-8"
-          >
-            <div>
-              <div
-                className={cn(
-                  "overflow-hidden rounded-none border p-2.5",
-                  getToneSurfaceClass(project.tone)
-                )}
-              >
-                <div className="overflow-hidden rounded-none">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={1200}
-                    height={750}
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className="card-media h-auto w-full object-cover"
-                  />
-                </div>
+          {activePreview ? (
+            <div
+              className={cn(
+                "mt-8 hidden overflow-hidden rounded-[4px] border border-border bg-surface transition-opacity duration-300 lg:block",
+                hoveredId ? "opacity-100" : "opacity-80"
+              )}
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border">
+                <Image
+                  key={activePreview.id}
+                  src={activePreview.image}
+                  alt={activePreview.imageAlt}
+                  fill
+                  sizes="380px"
+                  className="object-cover"
+                />
               </div>
+              <div className="flex items-center justify-between gap-4 px-4 py-3">
+                <span className="type-mono-label text-muted-foreground">
+                  {activePreview.organization}
+                </span>
+                <span className="type-mono-label text-primary">
+                  {activePreview.impactMetric}
+                </span>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">{project.category}</Badge>
-                  <Badge variant="outline">{project.organization}</Badge>
-                </div>
-                <span className="font-mono text-xs font-semibold text-primary dark:text-secondary-accent">
+      <div className="lg:col-span-8">
+        <Tabs
+          value={selectedCategory}
+          onValueChange={(value) => {
+            setSelectedCategory(value as ProjectCategory);
+            setHoveredId(null);
+          }}
+        >
+          <TabsList aria-label="Filter projects by domain">
+            {categories.map((category) => (
+              <TabsTrigger key={category} value={category}>
+                {category}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+
+        <div className="mt-8 divide-y divide-border border-t border-b border-border">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.id}
+              onMouseEnter={() => setHoveredId(project.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onFocus={() => setHoveredId(project.id)}
+              className="row-shift grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-6"
+            >
+              <div className="flex items-baseline justify-between sm:col-span-2 sm:block">
+                <span className="type-mono-label text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="type-mono-label mt-2 block text-primary">
                   {project.impactMetric}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {project.title}
-              </h3>
+              <div className="sm:col-span-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="type-h3 text-foreground">{project.title}</h3>
+                  <span className="type-mono-label text-muted-foreground">
+                    {project.organization}
+                  </span>
+                </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-muted-text sm:text-base">
-                {project.description}
-              </p>
+                <p className="type-small mt-2.5 max-w-[62ch] text-muted-foreground">
+                  {project.description}
+                </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.techBadges.map((tech) => (
-                  <Badge key={tech} variant="outline" className="bg-surface-alt">
-                    {tech}
-                  </Badge>
-                ))}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.techBadges.map((tech) => (
+                    <Badge key={tech} variant="outline">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-6">
+                  <a
+                    href={project.detailsHref}
+                    className="link-underline min-h-11 py-2 text-sm font-medium text-primary"
+                  >
+                    <span>Role &amp; Architecture</span>
+                    <ArrowRight className="arrow-shift size-4" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline min-h-11 py-2 text-sm font-medium text-foreground hover:text-primary"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="arrow-shift size-4" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href={project.detailsHref}
-                className={cn(
-                  buttonVariants({ variant: "default", size: "default" }),
-                  "pill-cta"
-                )}
-              >
-                <span>Role &amp; Architecture</span>
-                <ArrowRight className="pill-arrow size-4" aria-hidden="true" />
-              </a>
-
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "default" }),
-                  "pill-cta"
-                )}
-              >
-                <Code2 className="size-4" aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );

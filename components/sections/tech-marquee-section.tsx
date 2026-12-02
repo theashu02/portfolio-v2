@@ -1,51 +1,58 @@
 import { portfolioData } from "@/data/portfolio";
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/motion-primitives";
+import { SectionHeader } from "./section-header";
 
 export function TechMarqueeSection() {
   const { techStack } = portfolioData;
 
+  const grouped = techStack.reduce<Record<string, string[]>>((acc, item) => {
+    const group = item.category;
+    if (!acc[group]) {
+      acc[group] = [];
+    }
+    acc[group].push(item.name);
+    return acc;
+  }, {});
+
+  const entries = Object.entries(grouped);
+
   return (
     <section
-      aria-label="Core technology stack"
-      className="border-y border-border bg-surface-alt py-8 sm:py-10"
+      aria-labelledby="stack-heading"
+      className="border-t border-border py-20 md:py-32"
     >
-      <div className="mx-auto mb-4 max-w-7xl px-5 sm:px-8 lg:px-12">
-        <p className="text-center text-xs font-semibold tracking-wider text-muted-text uppercase">
-          Production Stack &amp; Tooling
-        </p>
-      </div>
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <SectionHeader
+              headingId="stack-heading"
+              indexLabel="01"
+              eyebrow="Technical Stack"
+              heading="Tools used in production."
+              subheading="Grouped across languages, messaging, frontend frameworks, cloud runtimes, and observability."
+            />
+          </Reveal>
 
-      <div className="marquee-group overflow-hidden px-4 sm:px-0">
-        <div className="marquee-track gap-3 sm:gap-4">
-          {techStack.map((tech) => (
-            <div
-              key={tech.name}
-              className="flex shrink-0 items-center gap-2.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
-            >
-              <span className="flex size-7 items-center justify-center rounded-none bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
-                {tech.shortCode}
-              </span>
-              <span>{tech.name}</span>
-              <span className="text-xs font-normal text-muted-text">
-                {tech.category}
-              </span>
-            </div>
-          ))}
-
-          {techStack.map((tech) => (
-            <div
-              key={`${tech.name}-dup`}
-              aria-hidden="true"
-              className="marquee-duplicate flex shrink-0 items-center gap-2.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
-            >
-              <span className="flex size-7 items-center justify-center rounded-none bg-card-blue font-mono text-[11px] font-bold text-primary dark:text-secondary-accent">
-                {tech.shortCode}
-              </span>
-              <span>{tech.name}</span>
-              <span className="text-xs font-normal text-muted-text">
-                {tech.category}
-              </span>
-            </div>
-          ))}
+          <div className="lg:col-span-8">
+            <StaggerContainer className="divide-y divide-border border-t border-b border-border">
+              {entries.map(([category, items]) => (
+                <StaggerItem key={category}>
+                  <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                    <h3 className="type-mono-label text-muted-foreground sm:col-span-4">
+                      {category}
+                    </h3>
+                    <p className="type-body text-foreground sm:col-span-8">
+                      {items.join(" · ")}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
         </div>
       </div>
     </section>

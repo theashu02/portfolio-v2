@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "cn";
 import { portfolioData } from "@/data/portfolio";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -9,24 +9,22 @@ import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import "./globals.css";
 
-const ubuntu = Ubuntu({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  variable: "--font-ubuntu",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const ubuntuMono = Ubuntu_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-ubuntu-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1220" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F7FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0F1A" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -79,7 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full", ubuntu.variable, ubuntuMono.variable)}
+      className={cn("h-full", geist.variable, geistMono.variable)}
     >
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <ThemeProvider

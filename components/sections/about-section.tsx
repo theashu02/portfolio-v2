@@ -1,8 +1,5 @@
-import Image from "next/image";
 import { portfolioData } from "@/data/portfolio";
 import {
-  AnimatedCounter,
-  ParallaxFloat,
   Reveal,
   StaggerContainer,
   StaggerItem,
@@ -16,67 +13,47 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="overflow-hidden bg-surface-dark py-24 text-foreground-on-dark md:py-36"
+      className="border-t border-border py-24 md:py-36"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <SectionHeader
-                headingId="about-heading"
-                tone="dark"
-                eyebrow={aboutSection.eyebrow}
-                heading={aboutSection.heading}
-              />
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <SectionHeader
+              headingId="about-heading"
+              indexLabel="04"
+              eyebrow={aboutSection.eyebrow}
+              heading={aboutSection.heading}
+            />
+          </Reveal>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-on-dark sm:text-lg">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <div className="space-y-6">
                 {aboutSection.bio.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph} className="type-body text-foreground">
+                    {paragraph}
+                  </p>
                 ))}
               </div>
             </Reveal>
 
-            <StaggerContainer className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <StaggerContainer className="mt-12 grid grid-cols-1 border-t border-l border-border sm:grid-cols-2">
               {aboutSection.stats.map((stat) => (
                 <StaggerItem key={stat.id}>
-                  <div className="rounded-none border border-border-dark bg-surface-dark-alt p-6">
-                    <div className="font-heading text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none font-bold tracking-tight text-secondary-accent">
-                      <AnimatedCounter
-                        value={stat.value}
-                        prefix={stat.prefix}
-                        suffix={stat.suffix}
-                      />
-                    </div>
-                    <h3 className="mt-3 font-heading text-base font-bold text-foreground-on-dark">
-                      {stat.label}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-on-dark">
+                  <div className="border-r border-b border-border bg-surface p-6 md:p-8">
+                    <p className="type-h1 text-primary tabular-nums">
+                      {stat.prefix ?? ""}
+                      {stat.value.toLocaleString("en-US")}
+                      {stat.suffix}
+                    </p>
+                    <h3 className="type-h3 mt-3 text-foreground">{stat.label}</h3>
+                    <p className="type-small mt-1 text-muted-foreground">
                       {stat.detail}
                     </p>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerContainer>
-          </div>
-
-          <div className="lg:col-span-5">
-            <ParallaxFloat>
-              <figure className="overflow-hidden rounded-none border border-border-dark bg-surface-dark-alt p-3 sm:p-4">
-                <div className="overflow-hidden rounded-none">
-                  <Image
-                    src={aboutSection.image}
-                    alt={aboutSection.imageAlt}
-                    width={900}
-                    height={1040}
-                    sizes="(max-width: 1024px) 100vw, 440px"
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <figcaption className="px-2 pt-4 pb-2 text-xs font-medium text-muted-on-dark sm:text-sm">
-                  {aboutSection.imageCaption}
-                </figcaption>
-              </figure>
-            </ParallaxFloat>
           </div>
         </div>
       </div>
