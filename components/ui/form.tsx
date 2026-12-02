@@ -151,7 +151,7 @@ function FormMessage({
       data-slot="form-message"
       id={formMessageId}
       role="alert"
-      className={cn("font-mono text-xs font-medium text-primary", className)}
+      className={cn("font-mono text-sm font-medium text-primary", className)}
       {...props}
     >
       {body}

@@ -23,7 +23,7 @@ export function TechMarqueeSection() {
   return (
     <section
       aria-labelledby="stack-heading"
-      className="border-t border-border py-20 md:py-32"
+      className="border-t border-border py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">

@@ -40,7 +40,7 @@ export function ContactActions({ email }: { email: string }) {
         className="link-underline min-h-11 py-2 text-lg font-medium text-primary sm:text-xl"
       >
         <span>{email}</span>
-        <ArrowUpRight className="arrow-shift size-4" aria-hidden="true" />
+        <ArrowUpRight className="size-4" aria-hidden="true" />
       </a>
 
       <Button

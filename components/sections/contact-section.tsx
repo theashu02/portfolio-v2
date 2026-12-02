@@ -32,7 +32,7 @@ export function ContactSection() {
                 <dd className="type-small">
                   <a
                     href={contactSection.phoneHref}
-                    className="link-underline py-1 text-foreground hover:text-primary"
+                    className="link-underline inline-flex min-h-11 items-center py-2 text-foreground hover:text-primary"
                   >
                     {contactSection.phone}
                   </a>
@@ -50,7 +50,7 @@ export function ContactSection() {
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
                 <dt className="type-mono-label text-muted-foreground">Profiles</dt>
-                <dd className="flex items-center gap-5">
+                <dd className="flex flex-wrap items-center gap-5">
                   {site.sameAs.map((url) => {
                     const label = url.includes("github") ? "GitHub" : "LinkedIn";
                     return (
@@ -59,19 +59,30 @@ export function ContactSection() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline py-1 text-sm font-medium text-foreground hover:text-primary"
+                        className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium text-foreground hover:text-primary"
                       >
                         <span>{label}</span>
-                        <ArrowUpRight className="arrow-shift size-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
                       </a>
                     );
                   })}
+                  {site.resumeUrl && !site.resumeUrl.startsWith("[TODO") ? (
+                    <a
+                      href={site.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium text-foreground hover:text-primary"
+                    >
+                      <span>Resume PDF</span>
+                      <ArrowUpRight className="arrow-shift size-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </dd>
               </div>
             </dl>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <div className="rounded-[4px] border border-border bg-surface p-6 md:p-8">
               <h3 className="type-h3 mb-6 text-foreground">
                 Send a message

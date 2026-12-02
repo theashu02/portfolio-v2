@@ -79,6 +79,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("h-full", geist.variable, geistMono.variable)}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
+      </head>
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <ThemeProvider
           attribute="class"

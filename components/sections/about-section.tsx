@@ -1,5 +1,6 @@
 import { portfolioData } from "@/data/portfolio";
 import {
+  NumberCounter,
   Reveal,
   StaggerContainer,
   StaggerItem,
@@ -42,9 +43,11 @@ export function AboutSection() {
                 <StaggerItem key={stat.id}>
                   <div className="border-r border-b border-border bg-surface p-6 md:p-8">
                     <p className="type-h1 text-primary tabular-nums">
-                      {stat.prefix ?? ""}
-                      {stat.value.toLocaleString("en-US")}
-                      {stat.suffix}
+                      <NumberCounter
+                        value={stat.value}
+                        prefix={stat.prefix}
+                        suffix={stat.suffix}
+                      />
                     </p>
                     <h3 className="type-h3 mt-3 text-foreground">{stat.label}</h3>
                     <p className="type-small mt-1 text-muted-foreground">

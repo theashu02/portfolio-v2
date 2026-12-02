@@ -32,7 +32,7 @@ export function HighlightsSection() {
             <StaggerContainer className="divide-y divide-border border-t border-b border-border">
               {highlightsSection.cards.map((card) => (
                 <StaggerItem key={card.id}>
-                  <article className="row-shift grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-6">
+                  <article className="grid grid-cols-1 gap-4 px-2 py-8 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-3">
                     <div className="sm:col-span-4">
                       <span className="type-mono-label text-muted-foreground">
                         {card.eyebrow}
@@ -44,7 +44,7 @@ export function HighlightsSection() {
 
                     <div className="sm:col-span-8">
                       <h3 className="type-h3 text-foreground">{card.title}</h3>
-                      <p className="type-small mt-2 max-w-[56ch] text-muted-foreground">
+                      <p className="type-small mt-2 text-muted-foreground">
                         {card.description}
                       </p>
                       <a
@@ -52,7 +52,7 @@ export function HighlightsSection() {
                         className="link-underline mt-4 min-h-11 py-2 text-sm font-medium text-foreground hover:text-primary"
                       >
                         <span>{card.linkLabel}</span>
-                        <ArrowRight className="arrow-shift size-4" aria-hidden="true" />
+                        <ArrowRight className="size-4" aria-hidden="true" />
                       </a>
                     </div>
                   </article>

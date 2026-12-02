@@ -53,6 +53,7 @@ export interface StatCounterItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  role: string;
   organization: string;
   category: Exclude<ProjectCategory, "All">;
   description: string;
@@ -106,6 +107,7 @@ export interface PortfolioData {
     description: string;
     keywords: string[];
     canonicalUrl: string;
+    resumeUrl: string;
     email: string;
     phone: string;
     phoneHref: string;
@@ -187,17 +189,18 @@ export interface PortfolioData {
 }
 
 /**
- * Portfolio data populated from Ashutosh Chauhan's resume.
- * Update canonicalUrl when deploying to your custom domain.
+ * Portfolio content sourced from Ashutosh Chauhan's resume.
+ * [TODO: domain] Replace canonicalUrl with your live production domain before deploying.
+ * [TODO: resume] Add your hosted resume PDF URL (or place resume.pdf in /public and set "/resume.pdf").
  */
 export const portfolioData: PortfolioData = {
   site: {
     name: "Ashutosh Chauhan",
     monogram: "AC",
-    role: "Software Engineer · Distributed Systems, Cloud-Native Backend & AI",
+    role: "Software Engineer — Distributed Systems, Cloud-Native Backend & AI",
     shortTitle: "Ashutosh Chauhan — Software Engineer",
     description:
-      "Software Engineer at American Express (ex-GTMVantage) building distributed systems, cloud-native backends, micro-frontends, and serverless RAG/AI applications with Python, TypeScript, Go, GCP, and AWS.",
+      "Software Engineer at American Express (ex-GTMVantage) building distributed GCP/AWS backends, customer-facing micro-frontends, and RAG applications in Python, TypeScript, and Go.",
     keywords: [
       "Ashutosh Chauhan",
       "Software Engineer",
@@ -206,20 +209,20 @@ export const portfolioData: PortfolioData = {
       "Distributed Systems",
       "Cloud-Native Backend",
       "AI Applications",
-      "Next.js",
       "TypeScript",
       "Python",
       "Golang",
+      "Next.js",
       "GCP",
       "AWS",
-      "RAG Pipeline",
     ],
     canonicalUrl: "https://ashutoshchauhan.dev",
+    resumeUrl: "[TODO: resume PDF link]",
     email: "theashuchauhan02@gmail.com",
     phone: "+91-9555986066",
     phoneHref: "tel:+919555986066",
     location: "Gurugram, India",
-    availability: "Software Engineer Trainee @ American Express · Gurugram",
+    availability: "Software Engineer Trainee at American Express",
     githubHandle: "theashu02",
     sameAs: [
       "https://github.com/theashu02",
@@ -238,105 +241,118 @@ export const portfolioData: PortfolioData = {
   },
   hero: {
     eyebrow: "Software Engineer · Gurugram, India",
-    headlineLines: ["Ashutosh Chauhan.", "Cloud-native systems", "built to scale."],
+    headlineLines: ["Ashutosh Chauhan.", "Distributed systems", "and AI backends."],
     subline:
-      "I engineer distributed backends, enterprise micro-frontends, and production RAG pipelines across TypeScript, Python, Golang, GCP, and AWS.",
-    primaryCta: { label: "Explore Work", href: "#projects" },
-    secondaryCta: { label: "Contact Me", href: "#contact" },
+      "I build distributed cloud backends, enterprise micro-frontends, and RAG pipelines—cutting AWS API response times by 30% and processing 5 GB concurrent uploads.",
+    primaryCta: { label: "Selected Work", href: "#projects" },
+    secondaryCta: { label: "Contact", href: "#contact" },
     mockup: {
-      windowTitle: "telemetry · gcp-rag-pipeline · one-amex",
+      windowTitle: "gcp-rag-pipeline · one-amex",
       statusLabel: "30% faster APIs · 0.8–1.2s hybrid search",
       image: "/images/hero-workbench.png",
       imageAlt:
-        "Distributed observability and RAG pipeline telemetry dashboard displaying latency reductions, hybrid search throughput, and deployment health",
+        "Telemetry diagram showing AWS API latency reduction, Bun hybrid search latency, and 5 GB GCP ingestion",
       metrics: [
-        { label: "AWS API Latency", value: "-30% Faster" },
-        { label: "Bun Hybrid Search", value: "0.8–1.2 sec" },
-        { label: "GCP Ingestion Limit", value: "5 GB / file" },
+        { label: "AWS API Latency", value: "-30%" },
+        { label: "Bun Hybrid Search", value: "0.8–1.2s" },
+        { label: "GCP Upload Limit", value: "5 GB / file" },
       ],
     },
   },
   techStack: [
-    { name: "TypeScript", category: "Language", shortCode: "TS" },
-    { name: "Python", category: "AI & Backend", shortCode: "PY" },
-    { name: "Golang", category: "Systems", shortCode: "GO" },
-    { name: "C++", category: "Algorithms", shortCode: "C+" },
+    { name: "TypeScript", category: "Languages", shortCode: "TS" },
+    { name: "JavaScript (ES6+)", category: "Languages", shortCode: "JS" },
+    { name: "Python", category: "Languages", shortCode: "PY" },
+    { name: "Golang", category: "Languages", shortCode: "GO" },
+    { name: "C++", category: "Languages", shortCode: "C+" },
+    { name: "SQL", category: "Languages", shortCode: "SQ" },
+
+    { name: "Event-Driven Pub/Sub", category: "Systems & APIs", shortCode: "PS" },
+    { name: "Microservices", category: "Systems & APIs", shortCode: "MS" },
+    { name: "FastAPI", category: "Systems & APIs", shortCode: "FA" },
+    { name: "Node.js", category: "Systems & APIs", shortCode: "NJ" },
+    { name: "WebSockets", category: "Systems & APIs", shortCode: "WS" },
+    { name: "REST APIs", category: "Systems & APIs", shortCode: "RA" },
+
     { name: "Next.js", category: "Frontend", shortCode: "NX" },
-    { name: "React.js", category: "Micro-Frontends", shortCode: "RC" },
-    { name: "React Native", category: "Mobile", shortCode: "RN" },
-    { name: "FastAPI", category: "API", shortCode: "FA" },
-    { name: "Node.js", category: "Runtime", shortCode: "NJ" },
-    { name: "Bun", category: "Search Runtime", shortCode: "BN" },
-    { name: "GCP Pub/Sub", category: "Event-Driven", shortCode: "GC" },
-    { name: "AWS EC2 / EKS", category: "Cloud", shortCode: "AW" },
-    { name: "Kubernetes", category: "Containers", shortCode: "K8" },
-    { name: "PostgreSQL", category: "Datastore", shortCode: "PG" },
-    { name: "MongoDB", category: "Datastore", shortCode: "MG" },
-    { name: "Redis", category: "Cache", shortCode: "RD" },
-    { name: "Pinecone", category: "Vector DB", shortCode: "PC" },
-    { name: "OpenSearch / ELK", category: "Observability", shortCode: "OS" },
+    { name: "React.js", category: "Frontend", shortCode: "RC" },
+    { name: "React Native", category: "Frontend", shortCode: "RN" },
+    { name: "Micro-Frontends", category: "Frontend", shortCode: "MF" },
+
+    { name: "GCP (Functions, Storage, Pub/Sub)", category: "Cloud & Containers", shortCode: "GC" },
+    { name: "AWS (EC2, EKS, ECS)", category: "Cloud & Containers", shortCode: "AW" },
+    { name: "Docker", category: "Cloud & Containers", shortCode: "DK" },
+    { name: "Kubernetes", category: "Cloud & Containers", shortCode: "K8" },
+    { name: "Nginx & PM2", category: "Cloud & Containers", shortCode: "NX" },
+    { name: "CI/CD Pipelines", category: "Cloud & Containers", shortCode: "CI" },
+
+    { name: "PostgreSQL", category: "Datastores & Search", shortCode: "PG" },
+    { name: "MongoDB", category: "Datastores & Search", shortCode: "MG" },
+    { name: "Redis", category: "Datastores & Search", shortCode: "RD" },
+    { name: "Pinecone (Vector DB)", category: "Datastores & Search", shortCode: "PC" },
+
+    { name: "OpenSearch / ELK", category: "Observability, Testing & AI", shortCode: "OS" },
+    { name: "Jest", category: "Observability, Testing & AI", shortCode: "JT" },
+    { name: "RAG & LLM Integration", category: "Observability, Testing & AI", shortCode: "AI" },
+    { name: "HLD / LLD", category: "Observability, Testing & AI", shortCode: "HD" },
   ],
   skillsSection: {
-    eyebrow: "Technical Capabilities",
-    heading: "Full-stack depth from distributed pipelines to micro-frontends.",
+    eyebrow: "Capabilities",
+    heading: "Backend systems, micro-frontends, and AI pipelines in production.",
     subheading:
-      "Built across enterprise servicing ecosystems at American Express and high-throughput AI backends at GTMVantage.",
+      "Delivered across customer-servicing teams at American Express and cloud AI workloads at GTMVantage.",
     cards: [
       {
         id: "distributed-systems",
-        title: "Distributed Systems",
+        title: "Distributed Systems & Messaging",
         description:
-          "Event-driven Pub/Sub architectures, async ingestion pipelines, WebSockets, FastAPI, and Node.js services.",
-        linkLabel: "View system builds",
+          "Event-driven Pub/Sub pipelines, async workers, WebSockets, FastAPI, and Node.js services.",
+        linkLabel: "See system work",
         href: "#projects",
         image: "/images/skill-systems.png",
-        imageAlt:
-          "Event-driven distributed pipeline connecting storage, Pub/Sub messaging, and async workers",
+        imageAlt: "Event-driven distributed pipeline across storage, Pub/Sub, and workers",
         tone: "sky",
       },
       {
         id: "frontend-microfrontends",
         title: "Frontend & Micro-Frontends",
         description:
-          "Next.js, React.js, React Native, and customer-servicing micro-frontends in the One Amex ecosystem.",
-        linkLabel: "Explore UI work",
+          "Next.js, React.js, React Native, and customer-servicing modules inside One Amex.",
+        linkLabel: "See frontend work",
         href: "#projects",
         image: "/images/skill-fullstack.png",
-        imageAlt:
-          "Modular micro-frontend architecture integrated with backend REST APIs",
+        imageAlt: "Micro-frontend module integrated with REST APIs",
         tone: "teal",
       },
       {
         id: "cloud-observability",
-        title: "Cloud & Observability",
+        title: "Cloud, Containers & Observability",
         description:
-          "GCP Cloud Functions, AWS EC2/EKS/ECS, Docker, Nginx, PM2, CI/CD, and OpenSearch / ELK monitoring.",
-        linkLabel: "Inspect track record",
+          "GCP Cloud Functions, AWS EC2/EKS/ECS, Docker, Nginx, PM2, CI/CD, and OpenSearch / ELK.",
+        linkLabel: "See experience",
         href: "#experience",
         image: "/images/skill-cloud.png",
-        imageAlt:
-          "Multi-environment cloud infrastructure, containers, and centralized ELK observability",
+        imageAlt: "Multi-environment cloud infrastructure and ELK observability diagram",
         tone: "indigo",
       },
       {
         id: "ai-rag-engineering",
-        title: "AI & RAG Pipelines",
+        title: "RAG & LLM Pipelines",
         description:
-          "4-stage serverless RAG workflows, PII-masked LLM inference, Pinecone vector search, and GPT-4o pipelines.",
-        linkLabel: "See AI projects",
+          "4-stage serverless RAG in Python, PII masking before inference, Pinecone search, and GPT-4o.",
+        linkLabel: "See AI work",
         href: "#projects",
         image: "/images/skill-design.png",
-        imageAlt:
-          "Multi-stage serverless RAG pipeline with embedding warm-up and vector search",
+        imageAlt: "Four-stage serverless RAG pipeline and Pinecone vector search",
         tone: "blue",
       },
     ],
   },
   highlightsSection: {
-    eyebrow: "Achievements & Rankings",
-    heading: "Competitive coding rigor meets production engineering.",
+    eyebrow: "Achievements",
+    heading: "Ranked top 0.4% to 3.9% across coding and ML benchmarks.",
     subheading:
-      "Recognized in global algorithmic contests, national ML hackathons, and open-source programs.",
+      "Verified standings in national programming contests, ML challenges, and open source.",
     cards: [
       {
         id: "codevita-gfg",
@@ -344,93 +360,88 @@ export const portfolioData: PortfolioData = {
         statOrTitle: "Rank 64 · AIR 14",
         title: "TCS CodeVita S12 & GFG Job-a-thon",
         description:
-          "Global Rank 64 among 537,000+ participants in TCS CodeVita S12 and All-India Rank 14 among 10,000+ in GFG Job-a-thon.",
-        linkLabel: "See coding profile",
+          "Global Rank 64 among 537,000+ participants in TCS CodeVita S12 and AIR 14 among 10,000+ in GFG Job-a-thon.",
+        linkLabel: "View education & honors",
         href: "#experience",
         image: "/images/highlight-scale.png",
-        imageAlt:
-          "Percentile benchmark chart representing global Rank 64 out of 537,000 participants",
+        imageAlt: "Global percentile benchmark chart for TCS CodeVita Rank 64",
         tone: "blue",
       },
       {
         id: "amazon-hacktoberfest",
         eyebrow: "ML & Open Source",
-        statOrTitle: "Top 0.4% OSS",
-        title: "Amazon ML Challenge & Hacktoberfest",
+        statOrTitle: "Rank 105 · Top 0.4%",
+        title: "Amazon ML Challenge & Hacktoberfest 2024",
         description:
-          "Rank 105 / 12,000+ (top 0.84%) in Amazon ML Challenge 2024 and top 0.4% globally in Hacktoberfest 2024.",
+          "Rank 105 out of 12,000+ (top 0.84%) in Amazon ML Challenge 2024 and top 0.4% globally in Hacktoberfest 2024.",
         linkLabel: "View GitHub & work",
         href: "#projects",
         image: "/images/highlight-oss.png",
-        imageAlt:
-          "Open-source contribution graph and machine learning pipeline nodes",
+        imageAlt: "Open-source contribution graph and ML ranking visual",
         tone: "teal",
       },
       {
         id: "cp-ratings",
-        eyebrow: "Algorithmic Ratings",
+        eyebrow: "Competitive Ratings",
         statOrTitle: "1926 Knight",
-        title: "LeetCode Knight · CodeChef 3★",
+        title: "LeetCode Knight · CodeChef 3-Star · Codeforces Pupil",
         description:
-          "LeetCode Knight (1926 rating, top 3.9%), CodeChef 3-star (1631 peak), and Codeforces Pupil (1345 peak).",
-        linkLabel: "Explore engineering depth",
+          "LeetCode Knight (1926 rating, top 3.9%), CodeChef 3-star (peak 1631), and Codeforces Pupil (peak 1345).",
+        linkLabel: "View engineering metrics",
         href: "#about",
         image: "/images/highlight-cert.png",
-        imageAlt:
-          "Competitive programming rating badge highlighting LeetCode Knight 1926",
+        imageAlt: "Competitive programming rating summary for LeetCode Knight 1926",
         tone: "indigo",
       },
     ],
   },
   aboutSection: {
-    eyebrow: "About & Metrics",
-    heading: "Turning complex requirements into fast, observable software.",
+    eyebrow: "About",
+    heading: "Full-stack execution backed by systems design.",
     bio: [
-      "I am a Software Engineer experienced across frontend and backend development—delivering customer-facing micro-frontends and observability at American Express, and building distributed cloud-native AI systems at GTMVantage.",
-      "Comfortable across both High-Level Design (HLD) and Low-Level Design (LLD), I focus on measurable reliability: cutting AWS API latency by 30%, scaling 5 GB concurrent Pub/Sub ingestion pipelines, and building PII-safe LLM applications.",
+      "I work across frontend and backend systems—building customer-servicing micro-frontends and OpenSearch/ELK observability at American Express after engineering distributed GCP and AWS AI pipelines at GTMVantage.",
+      "With experience across HLD, LLD, and production debugging, my work focuses on measurable latency, throughput, and reliability gains across TypeScript, Python, and cloud infrastructure.",
     ],
     image: "/images/about-workspace.png",
-    imageAlt:
-      "Systems blueprint showing event-driven cloud ingestion, RAG stages, and OpenSearch logging",
-    imageCaption:
-      "From HLD & LLD to production observability on OpenSearch, ELK, GCP, and AWS.",
+    imageAlt: "Architecture diagram covering GCP ingestion, RAG stages, and OpenSearch",
+    imageCaption: "Production delivery across GCP, AWS, and One Amex.",
     stats: [
       {
         id: "latency",
         value: 30,
         suffix: "%",
-        label: "API Latency Reduced",
-        detail: "Via AWS EC2, Nginx, PM2 & DB query tuning",
+        label: "API Latency Reduction",
+        detail: "Database query and AWS EC2/Nginx/PM2 tuning at GTMVantage",
       },
       {
         id: "upload",
         value: 5,
         suffix: " GB",
-        label: "Concurrent File Ingestion",
-        detail: "Across TSV, JSON, PPTX, CSV, PDF & DOCX on GCP",
+        label: "Max Concurrent Upload",
+        detail: "Across TSV, JSON, PPTX, CSV, PDF, and DOCX on GCP",
       },
       {
         id: "leetcode",
         value: 1926,
         suffix: "",
         label: "LeetCode Knight Rating",
-        detail: "Ranked in the top 3.9% globally",
+        detail: "Top 3.9% globally · CodeChef 1631 · Codeforces 1345",
       },
       {
         id: "codevita",
         value: 64,
         prefix: "#",
         suffix: "",
-        label: "TCS CodeVita Global Rank",
-        detail: "Out of 537,000+ worldwide participants",
+        label: "TCS CodeVita S12 Rank",
+        detail: "Global rank out of 537,000+ participants",
       },
     ],
   },
   projectsSection: {
-    eyebrow: "Production & Hackathon Work",
-    heading: "Systems, AI pipelines, and enterprise micro-frontends shipped.",
+    eyebrow: "Selected Work",
+    heading: "Production systems and hackathon builds.",
     subheading:
-      "Filter by architecture domain to inspect the cloud pipelines, search services, and enterprise modules I have built.",
+      "Filter by domain to inspect architecture, stack, role, and outcomes.",
     categories: [
       "All",
       "Distributed Systems",
@@ -441,98 +452,80 @@ export const portfolioData: PortfolioData = {
       {
         id: "gcp-ingestion-rag",
         title: "5 GB Event-Driven Ingestion & 4-Stage RAG",
+        role: "Backend & Cloud Architect",
         organization: "GTMVantage (Xscale Global)",
         category: "Distributed Systems",
         description:
-          "Asynchronous, distributed document ingestion pipeline on Google Cloud Storage, Pub/Sub, and Cloud Functions supporting concurrent 5 GB uploads across 6 formats—paired with a 4-stage Python serverless RAG pipeline (metadata enrichment, text extraction, normalization, and refinement).",
-        impactMetric: "5 GB concurrent · 4-stage RAG",
+          "Processed concurrent 5 GB uploads across 6 formats via GCP Pub/Sub into a 4-stage Python RAG pipeline.",
+        impactMetric: "5 GB · 4-stage RAG",
         image: "/images/project-pulse.png",
-        imageAlt:
-          "Distributed GCP ingestion pipeline and serverless RAG telemetry dashboard",
-        techBadges: [
-          "Python",
-          "GCP Cloud Functions",
-          "Pub/Sub",
-          "Cloud Storage",
-          "Serverless RAG",
-        ],
-        detailsHref: "#experience",
+        imageAlt: "Distributed GCP ingestion pipeline and serverless RAG stages",
+        techBadges: ["Python", "GCP Cloud Functions", "Pub/Sub", "Cloud Storage"],
+        detailsHref: "/work/gcp-ingestion-rag",
         githubUrl: "https://github.com/theashu02",
         tone: "sky",
       },
       {
         id: "bun-hybrid-search",
         title: "Bun Hybrid Search & Cold-Start Warm-Up",
+        role: "Systems Engineer",
         organization: "GTMVantage (Xscale Global)",
         category: "AI & RAG",
         description:
-          "Low-latency hybrid search service built in TypeScript on the Bun runtime, cutting query latency to 0.8–1.2 seconds via Promise chaining and optimized time complexity—backed by a 3-component warm-up mechanism across OpenAI embeddings, Pinecone SDK, and LLMs.",
-        impactMetric: "0.8–1.2s query latency",
+          "Cut hybrid search query latency to 0.8–1.2 seconds on Bun with a 3-component OpenAI and Pinecone warm-up.",
+        impactMetric: "0.8–1.2s latency",
         image: "/images/project-vaultkit.png",
-        imageAlt:
-          "TypeScript Bun hybrid search engine and 3-component cold-start warm-up schematic",
-        techBadges: ["TypeScript", "Bun", "Pinecone", "OpenAI Embeddings", "LLMs"],
-        detailsHref: "#experience",
+        imageAlt: "TypeScript Bun hybrid search engine and warm-up pipeline",
+        techBadges: ["TypeScript", "Bun", "Pinecone", "OpenAI"],
+        detailsHref: "/work/bun-hybrid-search",
         githubUrl: "https://github.com/theashu02",
         tone: "teal",
       },
       {
         id: "amex-doc-recommender",
         title: "PII-Safe AI Document Recommendation Engine",
+        role: "Hackathon Engineer",
         organization: "American Express · 48h Hackathon",
         category: "AI & RAG",
         description:
-          "AI-powered document recommendation engine built in a 48-hour hackathon using Amex historical data and LLMs, featuring a document processing pipeline that scores uploaded files against recommended matches and masks PII before LLM processing.",
-        impactMetric: "48h Hackathon · PII Masking",
+          "Scored uploaded files against historical Amex records in 48 hours with automated PII masking before LLM inference.",
+        impactMetric: "48h · PII masked",
         image: "/images/project-edgegrid.png",
-        imageAlt:
-          "Document recommendation and PII masking pipeline before LLM scoring",
-        techBadges: ["Python", "LLMs", "PII Masking", "Document Scoring", "REST APIs"],
-        detailsHref: "#experience",
+        imageAlt: "Document recommendation and PII masking pipeline",
+        techBadges: ["Python", "LLMs", "PII Masking", "REST APIs"],
+        detailsHref: "/work/amex-doc-recommender",
         githubUrl: "https://github.com/theashu02",
         tone: "indigo",
       },
       {
         id: "one-amex-microfrontend",
-        title: "One Amex Micro-Frontends & Global Disputes PoC",
+        title: "One Amex Micro-Frontends & Disputes PoC",
+        role: "Software Engineer Trainee",
         organization: "American Express",
         category: "Frontend & Enterprise",
         description:
-          "Built and configured the ISP Billing Enquiry Offline customer-servicing micro-frontend with E2, E2SL, and DEV CI/CD pipelines, contributed to 5 ISP Root fraud/dispute modules, integrated structured OpenSearch/ELK logging, and developed a Global Disputes Management PoC on Pega React SDK.",
-        impactMetric: "5 ISP Root modules · ELK",
+          "Shipped ISP Billing Enquiry Offline, 5 ISP Root modules, OpenSearch/ELK logging, and a Pega React SDK Disputes PoC.",
+        impactMetric: "5 modules · ELK",
         image: "/images/project-strata.png",
-        imageAlt:
-          "Enterprise micro-frontend architecture and OpenSearch observability workflow",
-        techBadges: [
-          "React.js",
-          "Micro-Frontends",
-          "Pega React SDK",
-          "OpenSearch / ELK",
-          "CI/CD",
-        ],
-        detailsHref: "#experience",
+        imageAlt: "Enterprise micro-frontend modules and OpenSearch observability",
+        techBadges: ["React.js", "Micro-Frontends", "Pega React SDK", "OpenSearch / ELK"],
+        detailsHref: "/work/one-amex-microfrontend",
         githubUrl: "https://github.com/theashu02",
         tone: "blue",
       },
       {
         id: "unified-crm-gpt4o",
         title: "Unified Zoho & HubSpot CRM Prediction Dashboard",
+        role: "Full-Stack Developer",
         organization: "GTMVantage (Xscale Global)",
         category: "Frontend & Enterprise",
         description:
-          "Analytics dashboard built with Recharts unifying Zoho and HubSpot CRM data, automated Nodemailer cron notifications, and a multi-stage OpenAI GPT-4o filtering pipeline—deployed on AWS EC2, Nginx, and PM2 with 30% faster API response times.",
-        impactMetric: "-30% AWS API latency · GPT-4o",
+          "Unified Zoho and HubSpot CRM data with Recharts, GPT-4o prediction filtering, and AWS tuning—cutting API latency 30%.",
+        impactMetric: "-30% API latency",
         image: "/images/project-pulse.png",
-        imageAlt:
-          "Unified CRM analytics dashboard combining Zoho, HubSpot, and GPT-4o predictions",
-        techBadges: [
-          "React.js",
-          "Recharts",
-          "OpenAI GPT-4o",
-          "AWS EC2 / PM2",
-          "Nodemailer",
-        ],
-        detailsHref: "#experience",
+        imageAlt: "Unified Zoho and HubSpot CRM dashboard with GPT-4o filtering",
+        techBadges: ["React.js", "Recharts", "GPT-4o", "AWS EC2 / PM2"],
+        detailsHref: "/work/unified-crm-gpt4o",
         githubUrl: "https://github.com/theashu02",
         tone: "sky",
       },
@@ -540,9 +533,9 @@ export const portfolioData: PortfolioData = {
   },
   experienceSection: {
     eyebrow: "Experience & Education",
-    heading: "Enterprise reliability and rapid zero-to-one execution.",
+    heading: "Production delivery at American Express and GTMVantage.",
     subheading:
-      "Track record across customer-servicing micro-frontends at American Express, cloud-native AI pipelines at GTMVantage, and B.Tech ECE at MMMUT.",
+      "Roles, measurable outcomes, B.Tech degree from MMMUT Gorakhpur, and verified contest standings.",
     experiences: [
       {
         id: "american-express",
@@ -551,13 +544,11 @@ export const portfolioData: PortfolioData = {
         period: "Jan 2026 — Present",
         location: "Gurugram, India",
         summary:
-          "Engineering customer-servicing micro-frontends, centralized observability, and AI hackathon prototypes inside the One Amex ecosystem.",
+          "Customer-servicing micro-frontends, centralized observability, and internal AI prototypes in the One Amex ecosystem.",
         wins: [
-          "Implemented structured logging across child modules to capture API activity, errors, and user interactions for centralized OpenSearch and ELK debugging.",
-          "Built and configured the ISP Billing Enquiry Offline customer-servicing child module, including CI/CD and testing pipelines for E2, E2SL, and DEV environments.",
-          "Built an AI-powered document recommendation engine in a 48-hour hackathon using Amex historical data and LLMs with automated PII masking before LLM processing.",
-          "Developed an end-to-end Global Disputes Management modernization proof of concept using Pega React SDK integrated with backend RESTful APIs.",
-          "Contributed to 5 ISP Root child modules supporting fraud and dispute resolution workflows, and authored Confluence API integration guides documenting 2 systems.",
+          "Implemented structured OpenSearch and ELK logging across child modules to capture API activity, errors, and user actions — [TODO: metric, e.g. MTTR reduction].",
+          "Built and configured the ISP Billing Enquiry Offline micro-frontend with E2, E2SL, and DEV CI/CD pipelines, and contributed to 5 ISP Root fraud and dispute modules plus 2 Confluence API guides.",
+          "Built a PII-masked LLM document recommendation engine in a 48-hour hackathon and developed a Global Disputes Management PoC using Pega React SDK — [TODO: metric, e.g. accuracy or time saved].",
         ],
       },
       {
@@ -567,14 +558,11 @@ export const portfolioData: PortfolioData = {
         period: "Feb 2025 — Jan 2026",
         location: "New Delhi, India",
         summary:
-          "Architected distributed GCP ingestion pipelines, low-latency Bun hybrid search, AWS backend infrastructure, and GPT-4o CRM tooling.",
+          "Distributed GCP document ingestion, low-latency TypeScript hybrid search, AWS infrastructure, and CRM analytics.",
         wins: [
-          "Designed an asynchronous, distributed, event-driven document ingestion pipeline on Google Cloud Storage, Pub/Sub, and Cloud Functions supporting concurrent uploads up to 5 GB across TSV, JSON, PPTX, CSV, PDF, and DOCX.",
-          "Built and optimized AWS infrastructure (EC2, Nginx, PM2) with CI/CD pipelines, reducing API latency by 30% through database query and server optimizations.",
-          "Created a 4-stage serverless RAG pipeline in Python on Google Cloud Functions: metadata enrichment, document text extraction, normalization, and refinement.",
-          "Implemented a low-latency hybrid search service in TypeScript on the Bun runtime, cutting query latency to 0.8–1.2 seconds via Promise chaining and optimized time complexity.",
-          "Built a warm-up mechanism preventing cold starts across 3 components (OpenAI embedding model, Pinecone SDK, and LLMs) to improve response consistency.",
-          "Built a CRM dashboard (Recharts) unifying Zoho and HubSpot data with Nodemailer cron notifications and a multi-stage OpenAI GPT-4o prediction filtering pipeline.",
+          "Built an event-driven ingestion pipeline on Google Cloud Storage, Pub/Sub, and Cloud Functions supporting concurrent 5 GB uploads across 6 formats into a 4-stage Python serverless RAG pipeline.",
+          "Built and tuned AWS infrastructure (EC2, Nginx, PM2) and database queries with CI/CD pipelines, reducing API latency by 30%.",
+          "Implemented a TypeScript hybrid search service on Bun cutting query latency to 0.8–1.2 seconds, paired with a 3-component warm-up and a Zoho/HubSpot GPT-4o CRM dashboard — [TODO: metric, e.g. cold-start reduction %].",
         ],
       },
     ],
@@ -586,24 +574,24 @@ export const portfolioData: PortfolioData = {
         period: "Nov 2021 — May 2025",
         location: "Gorakhpur, India",
         summary:
-          "Coursework and self-driven engineering focused on Data Structures & Algorithms, OOP, High-Level Design (HLD), Low-Level Design (LLD), and Distributed Systems.",
+          "Core focus on Data Structures & Algorithms, OOP, High-Level Design (HLD), Low-Level Design (LLD), and SDLC.",
         highlights: [
-          "Graduated May 2025 while transitioning directly into production software engineering at GTMVantage and American Express.",
-          "Applied systems fundamentals to competitive programming (LeetCode Knight 1926, TCS CodeVita Global Rank 64).",
+          "Completed B.Tech in May 2025 while working full-time in production software engineering from Feb 2025.",
+          "Applied DSA and systems design to achieve LeetCode Knight (1926) and TCS CodeVita Global Rank 64.",
         ],
       },
       {
         id: "achievements-profile",
-        degree: "Competitive Programming & Open Source Honors",
-        institution: "National & Global Engineering Benchmarks",
+        degree: "Contests, Hackathons & Open Source",
+        institution: "Verified Benchmarks",
         period: "2024 — 2025",
-        location: "Verified Rankings",
+        location: "Global & National",
         summary:
-          "Consistent top-percentile performance in algorithmic problem solving, machine learning challenges, and open-source contributions.",
+          "Top-percentile results across competitive programming, ML challenges, and open-source contributions.",
         highlights: [
-          "GFG Job-a-thon: AIR 14 among 10,000+ participants · TCS CodeVita S12: Global Rank 64 among 537,000+.",
+          "TCS CodeVita S12: Global Rank 64 / 537,000+ · GFG Job-a-thon: AIR 14 / 10,000+.",
           "Amazon ML Challenge 2024: Rank 105 / 12,000+ (top 0.84%) · Hacktoberfest 2024: Top 0.4% globally.",
-          "LeetCode Knight (1926, top 3.9%) · CodeChef 3-star (peak 1631) · Codeforces Pupil (peak 1345).",
+          "LeetCode Knight (1926, top 3.9%) · CodeChef 3-star (1631) · Codeforces Pupil (1345).",
         ],
       },
     ],
@@ -612,42 +600,42 @@ export const portfolioData: PortfolioData = {
         id: "gfg",
         value: "AIR 14",
         label: "GFG Job-a-thon",
-        detail: "Out of 10,000+ engineering participants",
+        detail: "Among 10,000+ participants",
       },
       {
         id: "codevita",
         value: "Rank 64",
         label: "TCS CodeVita S12",
-        detail: "Global rank among 537,000+ participants",
+        detail: "Among 537,000+ global participants",
       },
       {
         id: "amazon-ml",
         value: "Top 0.84%",
         label: "Amazon ML Challenge",
-        detail: "Rank 105 out of 12,000+ competing teams",
+        detail: "Rank 105 out of 12,000+ teams",
       },
       {
         id: "hacktoberfest",
         value: "Top 0.4%",
         label: "Hacktoberfest 2024",
-        detail: "Global open-source contributor percentile",
+        detail: "Global open-source percentile",
       },
     ],
   },
   contactSection: {
-    eyebrow: "Let's Connect",
+    eyebrow: "Contact",
     heading: "Let's build something together.",
     subline:
-      "Open to discussing distributed systems, cloud-native backends, full-stack product engineering, or software engineering opportunities.",
+      "Reach out regarding backend, distributed systems, or full-stack software engineering roles.",
     email: "theashuchauhan02@gmail.com",
     phone: "+91-9555986066",
     phoneHref: "tel:+919555986066",
-    responseWindow: "Usually replies within 24 hours",
+    responseWindow: "Gurugram, India · Open to direct inquiries",
     locationNote: "Gurugram, India · +91-9555986066",
   },
   footer: {
     tagline:
-      "Software Engineer specializing in distributed systems, cloud-native backends, micro-frontends, and AI applications.",
+      "Software Engineer building distributed backends, micro-frontends, and production RAG pipelines.",
     columns: [
       {
         heading: "Navigate",
@@ -655,17 +643,17 @@ export const portfolioData: PortfolioData = {
           { label: "Home", href: "#top" },
           { label: "Capabilities", href: "#skills" },
           { label: "Achievements", href: "#highlights" },
-          { label: "About & Metrics", href: "#about" },
+          { label: "About", href: "#about" },
           { label: "Experience", href: "#experience" },
         ],
       },
       {
-        heading: "Featured Work",
+        heading: "Projects",
         links: [
-          { label: "5 GB GCP Ingestion & RAG", href: "#projects" },
-          { label: "Bun Hybrid Search Engine", href: "#projects" },
-          { label: "PII-Safe AI Recommender", href: "#projects" },
-          { label: "One Amex Micro-Frontends", href: "#projects" },
+          { label: "5 GB GCP Ingestion & RAG", href: "/work/gcp-ingestion-rag" },
+          { label: "Bun Hybrid Search", href: "/work/bun-hybrid-search" },
+          { label: "PII-Safe AI Recommender", href: "/work/amex-doc-recommender" },
+          { label: "One Amex Micro-Frontends", href: "/work/one-amex-microfrontend" },
         ],
       },
       {
@@ -692,11 +680,9 @@ export const portfolioData: PortfolioData = {
             href: "mailto:theashuchauhan02@gmail.com",
           },
           { label: "+91-9555986066", href: "tel:+919555986066" },
-          { label: "Gurugram, India", href: "#contact" },
         ],
       },
     ],
-    copyright:
-      "© 2026 Ashutosh Chauhan. Built with Next.js, Tailwind CSS, and shadcn/ui.",
+    copyright: "© 2026 Ashutosh Chauhan.",
   },
 };

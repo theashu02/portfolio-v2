@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import { cn } from "cn";
 import { portfolioData } from "@/data/portfolio";
@@ -34,21 +35,21 @@ export function Navbar() {
   const { site, navigation } = portfolioData;
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
-        isScrolled
-          ? "border-border bg-surface"
-          : "border-transparent bg-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-6 px-6 md:px-10 lg:px-12">
-        <a
-          href="#top"
+    <header className="fixed inset-x-0 top-0 z-40">
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 border-b border-border bg-surface transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          isScrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
+      <div className="relative mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-6 px-6 md:px-10 lg:px-12">
+        <Link
+          href="/#top"
           className="inline-flex min-h-11 items-center text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
         >
           {site.name}
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2 lg:gap-8">
           <nav
@@ -56,21 +57,25 @@ export function Navbar() {
             className="hidden items-center gap-6 lg:flex"
           >
             {navigation.links.map((item) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
-                className="link-underline py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                href={item.href.startsWith("#") ? `/${item.href}` : item.href}
+                className="link-underline inline-flex min-h-11 items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href={navigation.cta.href}
-              className="link-underline py-2 text-sm font-medium text-primary"
+            <Link
+              href={
+                navigation.cta.href.startsWith("#")
+                  ? `/${navigation.cta.href}`
+                  : navigation.cta.href
+              }
+              className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium text-primary"
             >
               <span>{navigation.cta.label}</span>
-              <ArrowRight className="arrow-shift size-3.5" aria-hidden="true" />
-            </a>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
           </nav>
 
           <ThemeToggle />
@@ -106,8 +111,10 @@ export function Navbar() {
                   <SheetClose
                     key={item.href}
                     render={
-                      <a
-                        href={item.href}
+                      <Link
+                        href={
+                          item.href.startsWith("#") ? `/${item.href}` : item.href
+                        }
                         className="flex min-h-12 items-center justify-between py-3 text-base font-medium text-foreground transition-colors hover:text-primary"
                       />
                     }
@@ -124,8 +131,12 @@ export function Navbar() {
               <SheetFooter>
                 <SheetClose
                   render={
-                    <a
-                      href={navigation.cta.href}
+                    <Link
+                      href={
+                        navigation.cta.href.startsWith("#")
+                          ? `/${navigation.cta.href}`
+                          : navigation.cta.href
+                      }
                       className="inline-flex min-h-11 w-full items-center justify-between border border-border bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
                     />
                   }

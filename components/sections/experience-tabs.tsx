@@ -36,23 +36,17 @@ export function ExperienceTabs({
                 <p className="type-small mt-1 font-medium text-foreground">
                   {item.company}
                 </p>
-                <p className="type-small mt-3 max-w-[60ch] text-muted-foreground">
+                <p className="type-small mt-3 text-muted-foreground">
                   {item.summary}
                 </p>
 
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 space-y-2.5 border-l border-border pl-4">
                   {item.wins.map((win) => (
                     <li
                       key={win}
-                      className="type-small flex items-start gap-3 text-foreground"
+                      className="type-small text-foreground"
                     >
-                      <span
-                        className="font-mono text-muted-foreground select-none"
-                        aria-hidden="true"
-                      >
-                        —
-                      </span>
-                      <span>{win}</span>
+                      {win}
                     </li>
                   ))}
                 </ul>
@@ -78,19 +72,13 @@ export function ExperienceTabs({
                 {edu.summary}
               </p>
 
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 space-y-2 border-l border-border pl-4">
                 {edu.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="type-small flex items-start gap-3 text-foreground"
+                    className="type-small text-foreground"
                   >
-                    <span
-                      className="font-mono text-muted-foreground select-none"
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    <span>{highlight}</span>
+                    {highlight}
                   </li>
                 ))}
               </ul>

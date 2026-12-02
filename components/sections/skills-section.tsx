@@ -32,14 +32,14 @@ export function SkillsSection() {
             <StaggerContainer className="divide-y divide-border border-t border-b border-border">
               {skillsSection.cards.map((card, index) => (
                 <StaggerItem key={card.id}>
-                  <article className="row-shift grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-6">
+                  <article className="grid grid-cols-1 gap-4 px-2 py-8 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-3">
                     <span className="type-mono-label text-muted-foreground sm:col-span-2 sm:pt-1">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <div className="sm:col-span-7">
                       <h3 className="type-h3 text-foreground">{card.title}</h3>
-                      <p className="type-small mt-2 max-w-[54ch] text-muted-foreground">
+                      <p className="type-small mt-2 text-muted-foreground">
                         {card.description}
                       </p>
                     </div>
@@ -50,7 +50,7 @@ export function SkillsSection() {
                         className="link-underline min-h-11 items-center py-2 text-sm font-medium text-primary"
                       >
                         <span>{card.linkLabel}</span>
-                        <ArrowRight className="arrow-shift size-4" aria-hidden="true" />
+                        <ArrowRight className="size-4" aria-hidden="true" />
                       </a>
                     </div>
                   </article>

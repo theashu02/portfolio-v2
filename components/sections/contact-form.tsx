@@ -185,7 +185,7 @@ export function ContactForm() {
           ) : (
             <>
               <span>Send Message</span>
-              <ArrowRight className="arrow-shift size-4" aria-hidden="true" />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </>
           )}
         </Button>
