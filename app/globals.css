@@ -1,26 +1,230 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-alt: var(--surface-dark-alt);
+  --color-surface-dark-card: var(--surface-dark-card);
+  --color-foreground-on-dark: var(--foreground-on-dark);
+  --color-muted-text: var(--muted-text);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-muted-on-dark: var(--muted-on-dark);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-secondary-accent-foreground: var(--secondary-accent-foreground);
+  --color-card-sky: var(--card-sky);
+  --color-card-teal: var(--card-teal);
+  --color-card-indigo: var(--card-indigo);
+  --color-card-blue: var(--card-blue);
+  --color-border-dark: var(--border-dark);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+  --radius-4xl: calc(var(--radius) * 3.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ffffff;
+  --foreground: #0b1220;
+  --surface-alt: #f0f7ff;
+  --surface-dark: #0b1220;
+  --surface-dark-alt: #111827;
+  --surface-dark-card: #162033;
+  --foreground-on-dark: #f8fafc;
+  --muted-text: #475569;
+  --muted-subtle: #64748b;
+  --muted-on-dark: #94a3b8;
+  --card: #ffffff;
+  --card-foreground: #0b1220;
+  --popover: #ffffff;
+  --popover-foreground: #0b1220;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f7ff;
+  --secondary-foreground: #0b1220;
+  --secondary-accent: #06b6d4;
+  --secondary-accent-foreground: #0b1220;
+  --muted: #f0f7ff;
+  --muted-foreground: #475569;
+  --accent: #dbeafe;
+  --accent-foreground: #0b1220;
+  --destructive: #0284c7;
+  --border: #cbd5e1;
+  --border-dark: #1e293b;
+  --input: #cbd5e1;
+  --ring: #2563eb;
+  --card-sky: #e0f2fe;
+  --card-teal: #ccfbf1;
+  --card-indigo: #e0e7ff;
+  --card-blue: #dbeafe;
+  --shadow-solid: #0b1220;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #f8fafc;
+  --surface-alt: #111827;
+  --surface-dark: #060b14;
+  --surface-dark-alt: #0f172a;
+  --surface-dark-card: #162033;
+  --foreground-on-dark: #f8fafc;
+  --muted-text: #94a3b8;
+  --muted-subtle: #64748b;
+  --muted-on-dark: #94a3b8;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --secondary-accent: #06b6d4;
+  --secondary-accent-foreground: #0b1220;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #10254d;
+  --accent-foreground: #f8fafc;
+  --destructive: #38bdf8;
+  --border: #1e293b;
+  --border-dark: #1e293b;
+  --input: #334155;
+  --ring: #06b6d4;
+  --card-sky: #0c2a45;
+  --card-teal: #0a2e2e;
+  --card-indigo: #19214a;
+  --card-blue: #10254d;
+  --shadow-solid: #06b6d4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.card-lift {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 0 0 var(--shadow-solid);
+}
+
+.card-media {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-lift:hover .card-media {
+  transform: scale(1.04);
+}
+
+.card-arrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift:hover .card-arrow,
+.pill-cta:hover .pill-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  .marquee-duplicate {
+    display: none;
+  }
+  .card-lift,
+  .card-media,
+  .card-arrow,
+  .pill-arrow {
+    transition: none;
+  }
+  .card-lift:hover,
+  .card-lift:hover .card-media,
+  .card-lift:hover .card-arrow,
+  .pill-cta:hover .pill-arrow {
+    transform: none;
+  }
 }
