@@ -18,7 +18,10 @@ export function LenisScroller() {
     let lenisInstance: {
       raf: (time: number) => void;
       destroy: () => void;
-      scrollTo: (target: string | number, options?: { offset?: number }) => void;
+      scrollTo: (
+        target: string | number | HTMLElement,
+        options?: { offset?: number }
+      ) => void;
     } | null = null;
 
     const handleAnchorClick = (event: MouseEvent) => {

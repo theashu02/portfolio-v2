@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { cn } from "cn";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
 import { getToneSurfaceClass } from "@/lib/card-tones";
@@ -112,7 +112,7 @@ export function ProjectsGrid({
                   "pill-cta"
                 )}
               >
-                <Github className="size-4" aria-hidden="true" />
+                <Code2 className="size-4" aria-hidden="true" />
                 <span>Source</span>
               </a>
             </div>

@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Portfolio — Next.js 16 + Tailwind CSS + shadcn/ui + Motion
 
-## Getting Started
+A modular, accessible, cold-palette developer portfolio built with **Next.js 16 (App Router, TypeScript)**, **Tailwind CSS v4**, **shadcn/ui (`@base-ui/react`)**, **Motion (`motion/react`)**, **Lenis**, and **React Hook Form + Zod**.
 
-First, run the development server:
+## Features & Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Flat Cold Color System**: Pure solid fills in light (`#FFFFFF`, `#F0F7FF`, `#E0F2FE`, `#CCFBF1`, `#E0E7FF`, `#DBEAFE`) and dark (`#0B1220`, `#111827`, `#060B14`) modes, accented with `#2563EB` (blue) and `#06B6D4` (cyan) — zero gradients, glows, glassmorphism, or warm colors.
+- **9 Modular Sections**:
+  1. Hero with staggered headline reveal & floating interactive project workbench mockup
+  2. Infinite horizontal Tech Stack marquee (pauses on hover & focus)
+  3. 4-card Engineering Capabilities grid
+  4. 3-card Impact & Recognition highlights row
+  5. Dark-band About + animated stat counters + scroll-parallax workspace visual
+  6. Filterable Projects showcase (`Tabs` + tech badges + GitHub/live links)
+  7. Experience & Education feature-list tabs + production reliability stats strip
+  8. Closing Contact band with copy-email action & validated `react-hook-form` + `zod` form (`/api/contact`)
+  9. Multi-column Mega Footer
+- **Server-First & Code-Split**: Server Components by default; Client islands only for animations, theme toggle, tabs, mobile sheet, and form handling, with dynamic imports for Lenis smooth scrolling and the contact form.
+- **SEO & Accessibility**: Next.js Metadata API, `opengraph-image.tsx`, `icon.tsx`, `sitemap.ts`, `robots.ts`, `themeColor`, JSON-LD `Person` schema, `next/image` (AVIF/WebP), single `H1`, skip link, keyboard focus rings, and `prefers-reduced-motion` support.
+
+## Folder Structure
+
+```text
+app/
+  api/contact/route.ts   # Zod-validated contact form endpoint
+  globals.css            # Cold palette CSS tokens & GPU marquee/card utilities
+  icon.tsx               # Dynamic monogram favicon
+  layout.tsx             # Fonts, Metadata, Viewport, ThemeProvider, Navbar, Footer
+  opengraph-image.tsx    # Dynamic 1200x630 OG image
+  page.tsx               # 9-section composition + JSON-LD Person schema
+  robots.ts              # Robots metadata route
+  sitemap.ts             # Cached sitemap metadata route
+components/
+  animations/            # Lenis scroller & Motion primitives
+  sections/              # Modular section components
+  ui/                    # shadcn/ui components
+data/
+  portfolio.ts           # Typed central content configuration
+lib/
+  card-tones.ts          # Shared cold card tone mapper
+  validations/contact.ts # Shared Zod schema
+public/images/           # Optimized portfolio visuals
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Commands (From Scratch)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 1. Create the Next.js App Router project
+npx create-next-app@latest portfolio-v2 --typescript --tailwind --eslint --app --turbopack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 2. Initialize shadcn/ui
+npx shadcn@latest init
 
-## Learn More
+# 3. Add shadcn/ui components
+npx shadcn@latest add button card badge sheet input textarea label separator tooltip tabs
 
-To learn more about Next.js, take a look at the following resources:
+# 4. Install animation, smooth-scroll, theme, and form dependencies
+npm install motion lenis react-hook-form zod @hookform/resolvers next-themes
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Development & Production Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Install dependencies (Bun or npm)
+bun install
+# or: npm install
 
-## Deploy on Vercel
+# Start development server
+bun dev
+# or: npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Typecheck & lint
+bunx tsc --noEmit
+bun run lint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Build for production & run locally
+bun run build
+bun run start
+```
+
+## Customizing Content
+
+Edit [`data/portfolio.ts`](./data/portfolio.ts) to replace the placeholder profile, stats, experience, education, project links, and contact details. Update `site.canonicalUrl` before deploying so canonical links, `sitemap.xml`, `robots.txt`, and Open Graph tags point to your domain.
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in the [Vercel Dashboard](https://vercel.com/new) (or run `npx vercel`).
+3. Keep the default Next.js build settings (`next build`).
+4. Optionally connect [`app/api/contact/route.ts`](./app/api/contact/route.ts) to an email provider (Resend, Postmark, or SES) via environment variables before going live.
