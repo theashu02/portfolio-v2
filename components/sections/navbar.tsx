@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowRight, Download, Menu } from "lucide-react";
 import { cn } from "cn";
 import { portfolioData } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,7 @@ export function Navbar() {
   }, []);
 
   const { site, navigation } = portfolioData;
+  const isPdfFile = site.resumeUrl.toLowerCase().endsWith(".pdf");
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
@@ -43,7 +44,7 @@ export function Navbar() {
           isScrolled ? "opacity-100" : "opacity-0"
         )}
       />
-      <div className="relative mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-6 px-6 md:px-10 lg:px-12">
+      <div className="relative mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-4 px-6 md:px-10 lg:px-12">
         <Link
           href="/#top"
           className="inline-flex min-h-11 items-center text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
@@ -51,20 +52,40 @@ export function Navbar() {
           {site.name}
         </Link>
 
-        <div className="flex items-center gap-2 lg:gap-8">
+        <div className="flex items-center gap-2 lg:gap-6">
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-5 lg:flex"
           >
             {navigation.links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href.startsWith("#") ? `/${item.href}` : item.href}
-                className="link-underline inline-flex min-h-11 items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="link-underline inline-flex min-h-11 items-center py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>
             ))}
+
+            {isPdfFile ? (
+              <a
+                href={site.resumeUrl}
+                download
+                className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium whitespace-nowrap text-foreground hover:text-primary"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            ) : (
+              <Link
+                href={site.resumeUrl}
+                className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium whitespace-nowrap text-foreground hover:text-primary"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                <span>Download Resume</span>
+              </Link>
+            )}
+
             <Link
               href={
                 navigation.cta.href.startsWith("#")
@@ -129,6 +150,26 @@ export function Navbar() {
               </nav>
 
               <SheetFooter>
+                <SheetClose
+                  render={
+                    isPdfFile ? (
+                      <a
+                        href={site.resumeUrl}
+                        download
+                        className="inline-flex min-h-11 w-full items-center justify-between border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
+                      />
+                    ) : (
+                      <Link
+                        href={site.resumeUrl}
+                        className="inline-flex min-h-11 w-full items-center justify-between border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
+                      />
+                    )
+                  }
+                >
+                  <span>Download Resume</span>
+                  <Download className="size-4" aria-hidden="true" />
+                </SheetClose>
+
                 <SheetClose
                   render={
                     <Link

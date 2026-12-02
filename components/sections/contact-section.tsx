@@ -59,6 +59,7 @@ export function ContactSection() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${label} profile (opens in a new tab)`}
                         className="link-underline inline-flex min-h-11 items-center py-2 text-sm font-medium text-foreground hover:text-primary"
                       >
                         <span>{label}</span>

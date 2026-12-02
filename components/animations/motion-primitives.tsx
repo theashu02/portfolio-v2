@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   animate,
-  motion,
+  m,
   useInView,
   useReducedMotion,
 } from "motion/react";
@@ -30,7 +30,7 @@ export function HeroLoad({
   }
 
   return (
-    <motion.div
+    <m.div
       data-reveal=""
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
@@ -38,7 +38,7 @@ export function HeroLoad({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -59,7 +59,7 @@ export function Reveal({
   }
 
   return (
-    <motion.div
+    <m.div
       data-reveal=""
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export function Reveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -89,7 +89,7 @@ export function StaggerContainer({
   }
 
   return (
-    <motion.div
+    <m.div
       data-reveal=""
       initial="hidden"
       whileInView="visible"
@@ -105,7 +105,7 @@ export function StaggerContainer({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -126,7 +126,7 @@ export function StaggerItem({
   }
 
   return (
-    <motion.div
+    <m.div
       data-reveal=""
       variants={{
         hidden: { opacity: 0, y: 10 },
@@ -139,7 +139,7 @@ export function StaggerItem({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

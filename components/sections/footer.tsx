@@ -44,6 +44,11 @@ export function Footer() {
                             href={resolvedHref}
                             target={link.external ? "_blank" : undefined}
                             rel={link.external ? "noopener noreferrer" : undefined}
+                            aria-label={
+                              link.external
+                                ? `${link.label} (opens in a new tab)`
+                                : undefined
+                            }
                             className="type-small inline-flex min-h-11 max-w-full items-center gap-1 [overflow-wrap:anywhere] text-foreground transition-colors hover:text-primary active:opacity-75"
                           >
                             <span>{link.label}</span>

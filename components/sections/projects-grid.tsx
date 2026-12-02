@@ -157,6 +157,7 @@ export function ProjectsGrid({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${project.title} on GitHub (opens in a new tab)`}
                     className="link-underline min-h-11 py-2 text-sm font-medium text-foreground hover:text-primary"
                   >
                     <span>GitHub</span>

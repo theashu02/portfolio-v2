@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Loader2 } from "lucide-react";
@@ -23,6 +23,13 @@ import { Textarea } from "@/components/ui/textarea";
 export function ContactForm() {
   const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (submittedName) {
+      successRef.current?.focus();
+    }
+  }, [submittedName]);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -63,7 +70,13 @@ export function ContactForm() {
 
   if (submittedName) {
     return (
-      <div role="status" className="space-y-4 py-4">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="space-y-4 py-4 outline-none"
+      >
         <p className="type-mono-label text-primary">Sent</p>
         <h3 className="type-h2 text-foreground">
           Message received, {submittedName}.
@@ -165,7 +178,11 @@ export function ContactForm() {
         />
 
         {serverError ? (
-          <p role="alert" className="type-small font-medium text-primary">
+          <p
+            role="alert"
+            aria-live="assertive"
+            className="type-small font-medium text-primary"
+          >
             {serverError}
           </p>
         ) : null}

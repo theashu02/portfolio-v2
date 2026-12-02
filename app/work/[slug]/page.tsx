@@ -91,7 +91,7 @@ export default async function CaseStudyPage({
 
       <article className="bg-background">
         {/* 1. Header */}
-        <header className="pt-32 pb-16 md:pt-44 md:pb-24">
+        <div className="pt-32 pb-16 md:pt-44 md:pb-24">
           <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12">
             <Link
               href="/#projects"
@@ -138,11 +138,16 @@ export default async function CaseStudyPage({
                 <dt className="type-mono-label text-muted-foreground">Links</dt>
                 <dd className="mt-1 flex flex-wrap gap-4">
                   {study.links.map((link) => (
-                    <a
+                      <a
                       key={link.label}
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
+                      aria-label={
+                        link.external
+                          ? `${link.label} (opens in a new tab)`
+                          : undefined
+                      }
                       className="link-underline inline-flex min-h-11 items-center py-1 text-sm font-medium text-primary"
                     >
                       <span>{link.label}</span>
@@ -155,7 +160,7 @@ export default async function CaseStudyPage({
               </div>
             </dl>
           </div>
-        </header>
+        </div>
 
         {/* Two-column editorial body */}
         <div className="border-t border-border py-20 md:py-28">

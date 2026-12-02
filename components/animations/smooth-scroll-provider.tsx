@@ -1,9 +1,9 @@
 "use client";
 
-import { MotionConfig } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 
 /**
- * Provides global Motion reduced-motion policy without scroll-jacking RAF loops.
+ * Provides global Motion reduced-motion policy and lightweight domAnimation features.
  */
 export function SmoothScrollProvider({
   children,
@@ -11,8 +11,10 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col">{children}</div>
-    </MotionConfig>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div className="flex min-h-screen flex-col">{children}</div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

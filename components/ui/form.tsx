@@ -151,6 +151,7 @@ function FormMessage({
       data-slot="form-message"
       id={formMessageId}
       role="alert"
+      aria-live="polite"
       className={cn("font-mono text-sm font-medium text-primary", className)}
       {...props}
     >

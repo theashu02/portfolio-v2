@@ -217,7 +217,8 @@ export const portfolioData: PortfolioData = {
       "AWS",
     ],
     canonicalUrl: "https://ashutoshchauhan.dev",
-    resumeUrl: "[TODO: resume PDF link]",
+    // [TODO: replace "/resume" with "/resume.pdf" once you place resume.pdf in /public]
+    resumeUrl: "/resume",
     email: "theashuchauhan02@gmail.com",
     phone: "+91-9555986066",
     phoneHref: "tel:+919555986066",
@@ -237,7 +238,7 @@ export const portfolioData: PortfolioData = {
       { label: "Projects", href: "#projects" },
       { label: "Experience", href: "#experience" },
     ],
-    cta: { label: "Hire Me", href: "#contact" },
+    cta: { label: "Contact", href: "#contact" },
   },
   hero: {
     eyebrow: "Software Engineer · Gurugram, India",
