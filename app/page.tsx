@@ -1,4 +1,5 @@
 import { portfolioData } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site-url";
 import { HeroSection } from "@/components/sections/hero-section";
 import { TechMarqueeSection } from "@/components/sections/tech-marquee-section";
 import { SkillsSection } from "@/components/sections/skills-section";
@@ -17,7 +18,7 @@ export default function HomePage() {
     name: site.name,
     jobTitle: site.role,
     description: site.description,
-    url: site.canonicalUrl,
+    url: SITE_URL,
     email: site.email,
     telephone: site.phone,
     worksFor: {

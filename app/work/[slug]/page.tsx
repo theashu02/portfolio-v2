@@ -8,6 +8,7 @@ import {
   getNextCaseStudy,
 } from "@/data/case-studies";
 import { portfolioData } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site-url";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/animations/motion-primitives";
 import { ArchitectureDiagram } from "@/components/sections/architecture-diagram";
@@ -43,7 +44,7 @@ export async function generateMetadata({
       type: "article",
       title: `${study.title} | ${portfolioData.site.name}`,
       description: study.outcome,
-      url: `${portfolioData.site.canonicalUrl}/work/${study.slug}`,
+      url: `${SITE_URL}/work/${study.slug}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -73,12 +74,21 @@ export default async function CaseStudyPage({
     "@type": "TechArticle",
     headline: study.title,
     description: study.outcome,
-    url: `${site.canonicalUrl}/work/${study.slug}`,
+    url: `${SITE_URL}/work/${study.slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/work/${study.slug}`,
+    },
     keywords: study.stack.join(", "),
     author: {
       "@type": "Person",
       name: site.name,
-      url: site.canonicalUrl,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Person",
+      name: site.name,
+      url: SITE_URL,
     },
   };
 

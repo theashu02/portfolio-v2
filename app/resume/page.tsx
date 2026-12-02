@@ -2,13 +2,36 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site-url";
 import { ResumePrintButton } from "@/components/sections/resume-print-button";
+
+const resumeDescription = `${portfolioData.site.name} — Software Engineer at American Express (ex-GTMVantage). Distributed systems, cloud backends, micro-frontends, and RAG.`;
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Resume of ${portfolioData.site.name} — ${portfolioData.site.role}`,
+  description: resumeDescription,
   alternates: {
     canonical: "/resume",
+  },
+  openGraph: {
+    type: "profile",
+    title: `Resume | ${portfolioData.site.name}`,
+    description: resumeDescription,
+    url: `${SITE_URL}/resume`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${portfolioData.site.shortTitle}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Resume | ${portfolioData.site.name}`,
+    description: resumeDescription,
+    images: ["/opengraph-image"],
   },
 };
 

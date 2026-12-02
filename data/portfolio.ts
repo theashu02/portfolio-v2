@@ -200,7 +200,7 @@ export const portfolioData: PortfolioData = {
     role: "Software Engineer — Distributed Systems, Cloud-Native Backend & AI",
     shortTitle: "Ashutosh Chauhan — Software Engineer",
     description:
-      "Software Engineer at American Express (ex-GTMVantage) building distributed GCP/AWS backends, customer-facing micro-frontends, and RAG applications in Python, TypeScript, and Go.",
+      "Software Engineer at American Express (ex-GTMVantage) building distributed GCP/AWS backends, micro-frontends, and RAG pipelines.",
     keywords: [
       "Ashutosh Chauhan",
       "Software Engineer",

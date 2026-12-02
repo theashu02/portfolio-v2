@@ -1,30 +1,29 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import { caseStudies } from "@/data/case-studies";
-import { portfolioData } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("max");
 
   const now = new Date();
-  const baseUrl = portfolioData.site.canonicalUrl;
 
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/resume`,
+      url: `${SITE_URL}/resume`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     ...caseStudies.map((study) => ({
-      url: `${baseUrl}/work/${study.slug}`,
+      url: `${SITE_URL}/work/${study.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.85,

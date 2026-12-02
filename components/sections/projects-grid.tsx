@@ -69,7 +69,7 @@ export function ProjectsGrid({
                         src={project.image}
                         alt={project.imageAlt}
                         fill
-                        sizes="380px"
+                        sizes="(max-width: 1023px) 1px, 380px"
                         className="object-cover"
                       />
                     </div>
@@ -147,6 +147,7 @@ export function ProjectsGrid({
                 <div className="mt-5 flex flex-wrap items-center gap-6">
                   <Link
                     href={project.detailsHref}
+                    aria-label={`Read case study: ${project.title}`}
                     className="link-underline min-h-11 py-2 text-sm font-medium text-primary"
                   >
                     <span>Case study</span>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "cn";
 import { portfolioData } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site-url";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SmoothScrollProvider } from "@/components/animations/smooth-scroll-provider";
@@ -11,12 +12,14 @@ import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-geist",
   display: "swap",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-geist-mono",
   display: "swap",
 });
@@ -31,14 +34,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(portfolioData.site.canonicalUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: portfolioData.site.shortTitle,
     template: `%s | ${portfolioData.site.name}`,
   },
   description: portfolioData.site.description,
   keywords: portfolioData.site.keywords,
-  authors: [{ name: portfolioData.site.name, url: portfolioData.site.canonicalUrl }],
+  authors: [{ name: portfolioData.site.name, url: SITE_URL }],
   creator: portfolioData.site.name,
   alternates: {
     canonical: "/",
@@ -46,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: portfolioData.site.canonicalUrl,
+    url: SITE_URL,
     siteName: portfolioData.site.shortTitle,
     title: portfolioData.site.shortTitle,
     description: portfolioData.site.description,
